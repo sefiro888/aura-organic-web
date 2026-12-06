@@ -3,3 +3,5 @@ qa/
 *.tar.gz
 *.zip
 _research/
+dist/portada-*.html
+dist/assets/portadas.css
