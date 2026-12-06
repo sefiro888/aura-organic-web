@@ -72,6 +72,8 @@ GALLERY = [
 
 _N = INSTAGRAM
 NEW_GALLERY = [
+    ('ft-rubio-perfil', 'Rubio miel con ondas suaves', 'Color', _N),
+    ('ft-lavado-arkhe', 'El lavado, un momento de calma', 'Salón', _N),
     ('ft-novia-vestido-cola', 'Novia con vestido de sirena y cola', 'Novias', _N),
     ('ft-cobre-1', 'Cobre intenso con brillo', 'Color', _N),
     ('ft-arkhe-champu-planta-1', 'Champú Arkhē entre plantas', 'Productos', _N),
@@ -111,6 +113,9 @@ NEW_GALLERY = [
 GALLERY = NEW_GALLERY + GALLERY
 
 PAIRS = {
+    'cobre-brillo': 'Cobre con más luz y degradado',
+    'rizos-dorados': 'Rizos con reflejos dorados',
+    'castano-suave': 'Castaño con reflejos suaves',
     'ondulado-liso': 'De ondas a un liso largo y brillante',
     'bob-miel': 'Un bob con reflejos miel',
     'rizos': 'Rizos con matiz y definición',
@@ -146,26 +151,27 @@ HERO = {  # slug: (posición del fondo, arco grande, arco pequeño)
 }
 
 PAGE_MEDIA = {  # fotos de apoyo por servicio: secciones (2), trabajos, antes/después
-    'peluqueria': dict(sec=['largo-reflejos', 'bob-miel'], works=['corte-pixie', 'bob-rubio', 'castano-claro', 'ft-rizos-grises-1', 'ft-rizos-proceso-1', 'ft-bob-rubio-salon'],
-                       pairs=['bob-miel', 'corto', 'fantasia', 'reflejos']),
-    'coloracion': dict(sec=['cobrizo', 'rubio-capas'], works=['balayage', 'ondas-castano', 'moreno-liso', 'ft-cobre-1', 'ft-cobre-3', 'ft-cobre-salon'],
-                       pairs=['castano', 'castano-rojizo', 'fantasia', 'capas', 'rubio-raiz']),
+    'peluqueria': dict(sec=['largo-reflejos', 'bob-miel'], works=['corte-pixie', 'bob-rubio', 'castano-claro', 'ft-rizos-grises-1', 'ft-rizos-grises-2', 'ft-rizos-proceso-1', 'ft-rizos-proceso-2', 'ft-bob-rubio-salon', 'ft-cobre-2'],
+                       pairs=['rizos-dorados', 'bob-miel', 'corto', 'fantasia', 'reflejos']),
+    'coloracion': dict(sec=['cobrizo', 'rubio-capas'], works=['balayage', 'ondas-castano', 'moreno-liso', 'ft-rubio-perfil', 'ft-cobre-1', 'ft-cobre-3', 'ft-cobre-salon'],
+                       pairs=['cobre-brillo', 'castano-suave', 'castano', 'castano-rojizo', 'fantasia', 'capas', 'rubio-raiz']),
     'rubios': dict(sec=['rubio-ondas', 'bob-rubio'], works=['rubio-capas', 'largo-reflejos', 'rubio-rizos', 'ft-ondas-balayage', 'ft-rizos-proceso-3', 'ft-bob-rubio-salon'],
                    pairs=['rubio-raiz', 'rubio-claro', 'capas', 'reflejos']),
     'keratina': dict(sec=['letrero-liso', 'keratina-bk'], works=['moreno-liso', 'alisado-hialuronico', 'liso-oscuro', 'ft-liso-castano-1', 'ft-liso-castano-2', 'ft-cobre-2'],
-                     pairs=['ondulado-liso', 'azul-negro', 'castano-rojizo']),
+                     pairs=['castano-suave', 'ondulado-liso', 'azul-negro', 'castano-rojizo']),
     'estetica': dict(sec=['opi-repair', 'unas-puesto'], works=['real-12', 'real-05', 'real-06', 'ft-maquillaje-brocha', 'ft-maquillaje-trabajo', 'ft-maquillaje-peinado'], pairs=[]),
     'novias': dict(sec=['recogido-1', 'recogido-trenza'],
                    works=['recogido-2', 'novia-maquillaje', 'invitada-sombrero', 'trenza-corta', 'semirrecogido', 'ft-recogido-bajo'], pairs=[]),
 }
-PAGE_CLIPS = {'peluqueria': ['vd-secado-2', 'vd-espejo', 'vd-ondas'], 'coloracion': ['vd-color-cuenco', 'vd-cambio-look'],
-              'rubios': ['vd-ondas', 'vd-cambio-look'], 'keratina': ['vd-tratamiento', 'vd-lavado'],
+PAGE_CLIPS = {'peluqueria': ['vd-secado-2', 'vd-espejo', 'vd-ondas'], 'coloracion': ['vd-color-cuenco', 'vd-cambio-look', 'vd-resultados-2'],
+              'rubios': ['vd-ondas', 'vd-cambio-look', 'vd-resultados'], 'keratina': ['vd-tratamiento', 'vd-lavado'],
               'estetica': ['vd-novia', 'vd-maquillaje'], 'novias': ['vd-espejo', 'vd-maquillaje']}
 CLIP_TITLE = {'vd-secado': 'Cambios de look, antes y después', 'vd-secado-2': 'El equipo, el color y la sonrisa', 'vd-lavado': 'Lavado, rizos y resultado',
               'vd-estanteria': 'Arkhē, color y producto', 'vd-color-cuenco': 'Lavado, color y resultado', 'vd-expositor': 'Arkhē y resultados reales',
               'vd-producto': 'Arkhē, de cerca', 'vd-cambio-look': 'De la calle al sillón', 'vd-tratamiento': 'Un tratamiento capilar en el lavacabezas',
               'vd-espejo': 'El momento de mirarse al espejo', 'vd-ondas': 'Ondas con movimiento', 'vd-maquillaje': 'La reacción, ante el espejo',
-              'vd-novia': 'Una novia en AURA', 'vd-camara': 'Detrás de las fotos', 'vd-sesion': 'Sesión de fotos en la puerta del salón'}
+              'vd-novia': 'Una novia en AURA', 'vd-camara': 'Detrás de las fotos', 'vd-sesion': 'Sesión de fotos en la puerta del salón',
+              'vd-resultados': 'Resultados: rubios, rizos y morenos', 'vd-resultados-2': 'Reflejos, peinados y producto'}
 WORK_SRC = {k: s for k, t, c, s in [(g[0], g[1], g[2], g[3]) for g in GALLERY]}
 WORK_TITLE = {g[0]: g[1] for g in GALLERY}
 
@@ -678,7 +684,7 @@ def home():
                  f'<div class="duo reveal" style="--d:.15s"><figure class="arch a1">{img("equipo", "Las tres profesionales de AURA Organic Salón")}</figure><figure class="arch a2">{img("letrero-1", "El letrero circular de AURA sobre los listones de madera")}</figure><p class="tag">«Tu pelo no es uno más.»</p></div></div>'
                  f'<div class="stats"><div><strong data-count="20">0<small>+</small></strong><span>Años de oficio</span></div><div><strong data-count="3">0</strong><span>Profesionales</span></div><div><strong data-count="4.8">0</strong><span>En Google · 32 reseñas</span></div><div><strong data-count="2">0</strong><span>Años de este sueño</span></div></div></div></section>')
     services = (f'<section class="section dark grain" id="rituales"><div class="wrap"><div class="section-head reveal"><div>{kicker("Elige tu próximo ritual")}<h2>¿Qué te<br><em>apetece sentir?</em></h2></div><p>El cuidado cambia contigo. Explora tu lado AURA.</p></div>{svc_cards(list(SERVICES))}<div class="svc-more">{link("servicios", "Toda nuestra carta")}</div></div></section>')
-    tf = transform(['ondulado-liso', 'bob-miel', 'rubio-raiz', 'capas', 'azul-negro', 'rizos', 'castano-rojizo', 'fantasia'], link_html=f'<div class="actions">{link("galeria", "Ver más trabajos")}</div>')
+    tf = transform(['cobre-brillo', 'rizos-dorados', 'castano-suave', 'ondulado-liso', 'bob-miel', 'rubio-raiz', 'capas', 'azul-negro', 'rizos', 'castano-rojizo', 'fantasia'], link_html=f'<div class="actions">{link("galeria", "Ver más trabajos")}</div>')
     space = (f'<section class="section dark grain"><div class="wrap"><div class="text-two reveal"><div>{kicker("Un espacio con raíces")}<h2>Madera, verde<br><em>y buenas<br>conversaciones.</em></h2></div>'
              f'<div><p>Listones de nogal, plantas, luz cálida y un letrero que te da la bienvenida. Queremos que tu visita tenga algo de pausa y mucho de cuidado personal.</p><ul class="checks"><li>Salón unisex: todas las personas, identidades y edades.</li><li>Productos profesionales de marcas como Arkhē, Olaplex, OPI o Masglo.</li><li>Un diagnóstico antes de decidir: escuchamos y miramos tu cabello.</li></ul></div></div>'
              f'<div class="mosaic"><figure class="m1 reveal-img">{img("arkhe-expositor", "Expositor Arkhē entre listones de madera y plantas")}<figcaption>Madera y producto profesional</figcaption></figure>'
@@ -827,7 +833,7 @@ page('galeria', 'Trabajos reales de AURA', 'Explora fotografías reales de color
          _gtab('Salón', 'letrero-1', 'El letrero de AURA', 'El espacio, el equipo y los productos: madera, plantas y luz cálida.', 'Así es el sitio donde te esperamos.', 'Salón')],
          'Elige por dónde empezar', 'Cinco formas<br><em>de mirar el álbum.</em>', 'Elige una categoría y salta directamente a sus fotos.', sid='descubrir')
      + f'<section class="section pearl" id="album"><div class="wrap"><div class="section-head reveal"><div>{kicker("Fotografías reales del salón")}<h2>Explora.<br><em>Encuentra tu inspiración.</em></h2></div><p>Pulsa una foto para verla de cerca y acceder a su publicación original.</p></div>{gallery(GALLERY)}<p class="gallery-disclaimer">Selección de fotografías publicadas por AURA en Instagram y en su ficha pública. El color puede variar según la luz y la pantalla.</p></div></section>'
-     + clips_sec(['vd-lavado', 'vd-secado', 'vd-secado-2', 'vd-color-cuenco', 'vd-ondas', 'vd-espejo', 'vd-cambio-look', 'vd-tratamiento', 'vd-maquillaje', 'vd-novia', 'vd-expositor', 'vd-estanteria', 'vd-producto', 'vd-camara', 'vd-sesion'], 'Álbum en vídeo', 'El salón,<br><em>en movimiento.</em>', 'Quince fragmentos del día a día: lavado, color, cambios de look, novias, producto y detrás de las cámaras.', cls='section dark grain', sid='videos')
+     + clips_sec(['vd-lavado', 'vd-secado', 'vd-secado-2', 'vd-color-cuenco', 'vd-ondas', 'vd-espejo', 'vd-cambio-look', 'vd-tratamiento', 'vd-maquillaje', 'vd-novia', 'vd-expositor', 'vd-estanteria', 'vd-producto', 'vd-camara', 'vd-sesion', 'vd-resultados'], 'Álbum en vídeo', 'El salón,<br><em>en movimiento.</em>', 'Dieciséis fragmentos del día a día: lavado, color, cambios de look, novias, producto y detrás de las cámaras.', cls='section dark grain', sid='videos')
      + pillars_sec([
          ('Fotos reales', 'Trabajos del salón, no imágenes de catálogo.', 'camera'),
          ('Con su origen', 'Cada foto enlaza a su publicación original.', 'check'),
@@ -907,7 +913,8 @@ _KICK = 'Peluquería + estética unisex · El Sauzal'
 
 
 def _cv_img(k):
-    return f'<img src="assets/img/{k}.webp" alt="" loading="lazy" decoding="async">'
+    st = ' style="object-position:62% 50%"' if k == 'ft-lavado-arkhe' else ''
+    return f'<img src="assets/img/{k}.webp" alt=""{st} loading="lazy" decoding="async">'
 
 
 def _cv_title(t):
@@ -919,8 +926,8 @@ def covers(original):
     cols5 = ''.join('<div class="p5-col" aria-hidden="true">' + ''.join(_cv_img(_POOL[(c * 3 + r) % len(_POOL)]) for r in range(4)) + '</div>' for c in range(6))
     c5 = (f'<section class="cover cover-b p5" aria-label="Portada"><div class="p5-grid">{cols5}</div><div class="p5-copy"><span class="kick">AURA Organic Salón · El Sauzal</span>{_cv_title("Belleza<br>con <em>raíces</em>")}'
           f'<p class="lead">Peluquería y estética unisex en El Sauzal. Color, rubios, keratina y novias, con diagnóstico personal antes de empezar.</p>{acts}</div></section>')
-    rivers = [['ft-cobre-1', 'ft-novia-retrato-1', 'ft-rizos-proceso-3'], ['ft-ondas-balayage', 'ft-arkhe-acondicionador-planta', 'ft-liso-castano-1'],
-              ['ft-novia-vestido-cola', 'ft-cobre-3', 'ft-bob-rubio-salon'], ['ft-prueba-novia-1', 'ft-rizos-grises-1', 'ft-arkhe-champu-planta-1']]
+    rivers = [['ft-rubio-perfil', 'ft-novia-retrato-1', 'ft-rizos-proceso-3'], ['ft-ondas-balayage', 'ft-arkhe-acondicionador-planta', 'ft-liso-castano-1'],
+              ['ft-novia-vestido-cola', 'ft-lavado-arkhe', 'ft-bob-rubio-salon'], ['ft-prueba-novia-1', 'ft-rizos-grises-1', 'ft-arkhe-champu-planta-1']]
     cols10 = ''.join('<div class="p2-col" aria-hidden="true">' + ''.join(_cv_img(k) for k in (c + c)) + '</div>' for c in rivers)
     c10 = (f'<section class="cover cover-c p2 p10" aria-label="Portada"><div class="p2-rivers">{cols10}</div><div class="p2-veil"></div>'
            f'<div class="p2-card"><div class="p10-orb"><img src="assets/img/logo.webp" alt="AURA Organic Salón" width="400" height="400" decoding="async"></div>'
