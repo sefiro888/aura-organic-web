@@ -241,4 +241,19 @@
   btn.addEventListener('click',()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',String(o));mark();});
   opts.forEach(o=>o.addEventListener('click',()=>{document.documentElement.setAttribute('data-cover',o.dataset.cover);try{localStorage.setItem('auraCover',o.dataset.cover);}catch(e){}mark();close();scrollTo({top:0,behavior:reduced?'auto':'smooth'});}));
   document.addEventListener('click',ev=>{if(!cp.contains(ev.target))close();});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close();});mark();}
+ /* vídeos ampliables */
+ const zc=$$('.clips.zoomable .clip');
+ if(zc.length){
+  const lb=document.createElement('div');lb.className='vlb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Vídeo ampliado');
+  lb.innerHTML='<button class="x" type="button" aria-label="Cerrar">×</button><button class="p" type="button" aria-label="Anterior">‹</button><figure><video playsinline loop controls muted></video><figcaption></figcaption></figure><button class="n" type="button" aria-label="Siguiente">›</button>';
+  document.body.appendChild(lb);
+  const v=$('video',lb),cap=$('figcaption',lb);let cur=0,opener=null;
+  const show=i=>{cur=(i+zc.length)%zc.length;const c=zc[cur];v.poster=$('video',c).poster;v.src=$('video',c).dataset.src;v.play().catch(()=>{});cap.textContent=$('.clip-play',c).dataset.title;};
+  const open=i=>{opener=document.activeElement;zc.forEach(c=>{const iv=$('video',c);iv.pause();c.classList.remove('is-playing');});lb.hidden=false;document.body.style.overflow='hidden';show(i);$('.x',lb).focus();};
+  const close=()=>{lb.hidden=true;v.pause();v.removeAttribute('src');v.load();document.body.style.overflow='';if(opener)opener.focus();};
+  zc.forEach((c,i)=>$('.clip-play',c).addEventListener('click',ev=>{ev.stopImmediatePropagation();open(i);},true));
+  $('.x',lb).addEventListener('click',close);$('.p',lb).addEventListener('click',()=>show(cur-1));$('.n',lb).addEventListener('click',()=>show(cur+1));
+  lb.addEventListener('click',ev=>{if(ev.target===lb)close();});
+  document.addEventListener('keydown',ev=>{if(lb.hidden)return;if(ev.key==='Escape')close();else if(ev.key==='ArrowLeft')show(cur-1);else if(ev.key==='ArrowRight')show(cur+1);});
+ }
 })();
