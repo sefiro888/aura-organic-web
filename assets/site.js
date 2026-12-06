@@ -225,4 +225,20 @@
   btn.addEventListener('click',()=>{const open=!box.classList.contains('open');box.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
    if(open)setTimeout(()=>box.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'}),120);});
  });
+ /* vídeos cortos: se cargan y reproducen solo cuando se ven */
+ const clipEls=$$('.clip');
+ if(clipEls.length){
+  const play=c=>{const v=$('video',c);if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{});c.classList.add('is-playing');};
+  const stop=c=>{const v=$('video',c);v.pause();c.classList.remove('is-playing');};
+  clipEls.forEach(c=>$('.clip-play',c).addEventListener('click',()=>{const v=$('video',c);(v.paused||!v.getAttribute('src'))?play(c):stop(c);}));
+  if(!reduced&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!en.target.dataset.paused)play(en.target);else stop(en.target);}),{threshold:.55});clipEls.forEach(c=>{io.observe(c);$('.clip-play',c).addEventListener('click',()=>{c.dataset.paused=$('video',c).paused?'1':'';});});}
+ }
+ /* portada elegible */
+ const cp=$('[data-cover-pick]');
+ if(cp){const btn=$('.cover-pick-btn',cp),menu=$('.cover-pick-menu',cp),opts=$$('[data-cover]',menu);
+  const mark=()=>{const cur=document.documentElement.getAttribute('data-cover')||'a';opts.forEach(o=>o.setAttribute('aria-pressed',String(o.dataset.cover===cur)));};
+  const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');};
+  btn.addEventListener('click',()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',String(o));mark();});
+  opts.forEach(o=>o.addEventListener('click',()=>{document.documentElement.setAttribute('data-cover',o.dataset.cover);try{localStorage.setItem('auraCover',o.dataset.cover);}catch(e){}mark();close();scrollTo({top:0,behavior:reduced?'auto':'smooth'});}));
+  document.addEventListener('click',ev=>{if(!cp.contains(ev.target))close();});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close();});mark();}
 })();
