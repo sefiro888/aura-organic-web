@@ -72,6 +72,28 @@ GALLERY = [
 
 _N = INSTAGRAM
 NEW_GALLERY = [
+    ('ft-equipo-puerta', 'Las tres de AURA en la puerta del salón', 'Salón', _N),
+    ('ft-colorista-aplicando', 'Aplicando el color con pincel', 'Color', _N),
+    ('ft-difusor-1', 'Secado de rizos con difusor', 'Peinados', _N),
+    ('ft-arkhe-acond-bandeja', 'Arkhē High Gravity sobre bandeja plateada', 'Productos', _N),
+    ('ft-bob-rubio-espalda', 'Bob rubio con reflejos', 'Color', _N),
+    ('ft-lavado-masaje', 'Masaje en el lavado', 'Salón', _N),
+    ('ft-rizos-peinado-1', 'Rizos castaños peinados a mano', 'Peinados', _N),
+    ('ft-arkhe-hydrate', 'Hydrate Shampoo de Arkhē', 'Productos', _N),
+    ('ft-bob-castano-papel', 'Bob castaño con brillo', 'Color', _N),
+    ('ft-lavado-sala-1', 'La zona de lavado de AURA', 'Salón', _N),
+    ('ft-recogido-mechas', 'Semirrecogido con mechas', 'Peinados', _N),
+    ('ft-difusor-2', 'Difusor y rizos definidos', 'Peinados', _N),
+    ('ft-arkhe-repair', 'Repair Shampoo de Arkhē', 'Productos', _N),
+    ('ft-lavado-cenital', 'El lavado visto desde arriba', 'Salón', _N),
+    ('ft-rizos-peinado-2', 'Peinando los rizos con cariño', 'Peinados', _N),
+    ('ft-estilista-espejo', 'Peinando frente al espejo redondo', 'Salón', _N),
+    ('ft-lavado-sala-2', 'Lavado en el salón', 'Salón', _N),
+    ('ft-difusor-3', 'Secando rizos con difusor', 'Peinados', _N),
+    ('ft-rizos-estilista', 'Rizos castaños en el sillón', 'Peinados', _N),
+    ('ft-lavado-arkhe-2', 'Lavado con Arkhē', 'Salón', _N),
+    ('ft-lavado-sala-3', 'Una clienta en el lavacabezas', 'Salón', _N),
+    ('ft-difusor-tumbada', 'Difusor sobre rizos largos', 'Peinados', _N),
     ('ft-rubio-perfil', 'Rubio miel con ondas suaves', 'Color', _N),
     ('ft-lavado-arkhe', 'El lavado, un momento de calma', 'Salón', _N),
     ('ft-novia-vestido-cola', 'Novia con vestido de sirena y cola', 'Novias', _N),
@@ -153,24 +175,30 @@ HERO = {  # slug: (posición del fondo, arco grande, arco pequeño)
 PAGE_MEDIA = {  # fotos de apoyo por servicio: secciones (2), trabajos, antes/después
     'peluqueria': dict(sec=['largo-reflejos', 'bob-miel'], works=['corte-pixie', 'bob-rubio', 'castano-claro', 'ft-rizos-grises-1', 'ft-rizos-grises-2', 'ft-rizos-proceso-1', 'ft-rizos-proceso-2', 'ft-bob-rubio-salon', 'ft-cobre-2'],
                        pairs=['rizos-dorados', 'bob-miel', 'corto', 'fantasia', 'reflejos']),
-    'coloracion': dict(sec=['cobrizo', 'rubio-capas'], works=['balayage', 'ondas-castano', 'moreno-liso', 'ft-rubio-perfil', 'ft-cobre-1', 'ft-cobre-3', 'ft-cobre-salon'],
+    'coloracion': dict(sec=['cobrizo', 'rubio-capas'], works=['balayage', 'ondas-castano', 'moreno-liso', 'ft-rubio-perfil', 'ft-cobre-1', 'ft-cobre-3', 'ft-cobre-salon', 'ft-colorista-aplicando', 'ft-estilista-espejo'],
                        pairs=['cobre-brillo', 'castano-suave', 'castano', 'castano-rojizo', 'fantasia', 'capas', 'rubio-raiz']),
-    'rubios': dict(sec=['rubio-ondas', 'bob-rubio'], works=['rubio-capas', 'largo-reflejos', 'rubio-rizos', 'ft-ondas-balayage', 'ft-rizos-proceso-3', 'ft-bob-rubio-salon'],
+    'rubios': dict(sec=['rubio-ondas', 'bob-rubio'], works=['rubio-capas', 'largo-reflejos', 'rubio-rizos', 'ft-ondas-balayage', 'ft-rizos-proceso-3', 'ft-bob-rubio-salon', 'ft-bob-rubio-espalda', 'ft-rubio-perfil', 'ft-recogido-mechas'],
                    pairs=['rubio-raiz', 'rubio-claro', 'capas', 'reflejos']),
-    'keratina': dict(sec=['letrero-liso', 'keratina-bk'], works=['moreno-liso', 'alisado-hialuronico', 'liso-oscuro', 'ft-liso-castano-1', 'ft-liso-castano-2', 'ft-cobre-2'],
+    'keratina': dict(sec=['letrero-liso', 'keratina-bk'], works=['moreno-liso', 'alisado-hialuronico', 'liso-oscuro', 'ft-liso-castano-1', 'ft-liso-castano-2', 'ft-cobre-2', 'ft-bob-castano-papel', 'ft-lavado-masaje', 'ft-lavado-arkhe-2'],
                      pairs=['castano-suave', 'ondulado-liso', 'azul-negro', 'castano-rojizo']),
     'estetica': dict(sec=['opi-repair', 'unas-puesto'], works=['real-12', 'real-05', 'real-06', 'ft-maquillaje-brocha', 'ft-maquillaje-trabajo', 'ft-maquillaje-peinado'], pairs=[]),
     'novias': dict(sec=['recogido-1', 'recogido-trenza'],
                    works=['recogido-2', 'novia-maquillaje', 'invitada-sombrero', 'trenza-corta', 'semirrecogido', 'ft-recogido-bajo'], pairs=[]),
 }
-PAGE_CLIPS = {'peluqueria': ['vd-secado-2', 'vd-espejo', 'vd-ondas'], 'coloracion': ['vd-color-cuenco', 'vd-cambio-look', 'vd-resultados-2'],
-              'rubios': ['vd-ondas', 'vd-cambio-look', 'vd-resultados'], 'keratina': ['vd-tratamiento', 'vd-lavado'],
-              'estetica': ['vd-novia', 'vd-maquillaje'], 'novias': ['vd-espejo', 'vd-maquillaje']}
+PAGE_CLIPS = {'peluqueria': ['vd-rizos-peinado', 'vd-secado-rubio', 'vd-cabina-espejo'], 'coloracion': ['vd-color-pincel', 'vd-resultado-moreno', 'vd-bob-negro'],
+              'rubios': ['vd-secado-rubio', 'vd-ondas', 'vd-resultados'], 'keratina': ['vd-tratamiento', 'vd-lavado-ducha'],
+              'estetica': ['vd-novia', 'vd-novia-retrato'], 'novias': ['vd-espejo', 'vd-novia-retrato']}
 CLIP_TITLE = {'vd-secado': 'Cambios de look, antes y después', 'vd-secado-2': 'El equipo, el color y la sonrisa', 'vd-lavado': 'Lavado, rizos y resultado',
               'vd-estanteria': 'Arkhē, color y producto', 'vd-color-cuenco': 'Lavado, color y resultado', 'vd-expositor': 'Arkhē y resultados reales',
               'vd-producto': 'Arkhē, de cerca', 'vd-cambio-look': 'De la calle al sillón', 'vd-tratamiento': 'Un tratamiento capilar en el lavacabezas',
               'vd-espejo': 'El momento de mirarse al espejo', 'vd-ondas': 'Ondas con movimiento', 'vd-maquillaje': 'La reacción, ante el espejo',
               'vd-novia': 'Una novia en AURA', 'vd-camara': 'Detrás de las fotos', 'vd-sesion': 'Sesión de fotos en la puerta del salón',
+              'vd-rizos-peinado': 'Peinando los rizos a mano', 'vd-rizos-difusor': 'Rizos con difusor', 'vd-lavado-ducha': 'El lavado, un momento de calma',
+              'vd-expositor-arkhe': 'El expositor Arkhē', 'vd-acond-planta': 'High Gravity Conditioner', 'vd-champu-cr': 'Champú y mascarilla Arkhē',
+              'vd-color-pincel': 'Arkhē y color en el salón', 'vd-resultado-moreno': 'Un resultado que se nota', 'vd-bob-negro': 'Bob negro con brillo',
+              'vd-secado-rubio': 'Secado con volumen', 'vd-cabina-espejo': 'Peinando frente al espejo', 'vd-novia-retrato': 'La novia, lista para el sí',
+              'vd-fachada-modelo': 'Delante del salón', 'vd-risa': 'La risa, al terminar', 'vd-modelo-puerta': 'Posando en la puerta del salón',
+              'vd-retrato-bob': 'Retrato con bob negro', 'vd-modelo-calle': 'Sesión de fotos en la avenida', 'vd-peinado-clienta': 'Peinado, charla y primera mirada',
               'vd-resultados': 'Resultados: rubios, rizos y morenos', 'vd-resultados-2': 'Reflejos, peinados y producto'}
 WORK_SRC = {k: s for k, t, c, s in [(g[0], g[1], g[2], g[3]) for g in GALLERY]}
 WORK_TITLE = {g[0]: g[1] for g in GALLERY}
@@ -411,12 +439,13 @@ def works(keys, five=False):
 
 def clips(keys, cls=''):
     play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
-    figs = ''.join(f'<figure class="clip reveal" style="--d:{(i % 4) * .08}s"><video muted loop playsinline preload="none" poster="assets/video/{k}.webp" data-src="assets/video/{k}.mp4" aria-label="Vídeo: {e(CLIP_TITLE[k])}"></video><button class="clip-play" type="button" aria-label="Reproducir o pausar: {e(CLIP_TITLE[k])}">{play}</button><figcaption>{e(CLIP_TITLE[k])}</figcaption></figure>' for i, k in enumerate(keys))
+    zoom = '<span class="clip-zoom" aria-hidden="true">+</span>' if 'zoomable' in cls else ''
+    figs = ''.join(f'<figure class="clip reveal" style="--d:{(i % 4) * .08}s"><video muted loop playsinline preload="none" poster="assets/video/{k}.webp" data-src="assets/video/{k}.mp4" aria-label="Vídeo: {e(CLIP_TITLE[k])}"></video><button class="clip-play" type="button" data-title="{e(CLIP_TITLE[k])}" aria-label="{"Ampliar" if "zoomable" in cls else "Reproducir o pausar"}: {e(CLIP_TITLE[k])}">{play}</button>{zoom}<figcaption>{e(CLIP_TITLE[k])}</figcaption></figure>' for i, k in enumerate(keys))
     return f'<div class="clips n{len(keys)} {cls}">{figs}</div>'
 
 
-def clips_sec(keys, kick='En movimiento', h2='Así se trabaja<br><em>en AURA.</em>', intro='Fragmentos reales del salón: sin guion, con las manos que te atenderán.', cls='section', sid=''):
-    return (f'<section class="{cls}"{_sid(sid)}><div class="wrap"><div class="section-head reveal"><div>{kicker(kick)}<h2>{h2}</h2></div><p>{intro}</p></div>{clips(keys)}</div></section>')
+def clips_sec(keys, kick='En movimiento', h2='Así se trabaja<br><em>en AURA.</em>', intro='Fragmentos reales del salón: sin guion, con las manos que te atenderán.', cls='section', sid='', ccls=''):
+    return (f'<section class="{cls}"{_sid(sid)}><div class="wrap"><div class="section-head reveal"><div>{kicker(kick)}<h2>{h2}</h2></div><p>{intro}</p></div>{clips(keys, ccls)}</div></section>')
 
 
 SOC_ICONS = {
@@ -694,7 +723,8 @@ def home():
     story = (f'<section class="story emerald grain"><div class="story-img reveal-img">{img("ritual-color", "Una profesional de AURA preparando el color en un cuenco de madera")}</div>'
              f'<div class="story-copy"><span class="watermark" aria-hidden="true">color</span><div class="reveal">{kicker("Color con intención")}<h2>Tu color.<br>Tu forma<br><em>de ser.</em></h2><p>Un reflejo que ilumina tu rostro. Un tono con el que te reconoces. Elegimos el color después de conocer tu cabello, tu historia y lo que buscas.</p>'
              f'<div class="tags"><span>Sin amoniaco</span><span>Coloración Tahe</span><span>Balayage y rubios</span></div><div class="actions">{link("coloracion", "Encuentra tu color", "btn")}</div></div></div></section>')
-    live = clips_sec(['vd-lavado', 'vd-secado', 'vd-color-cuenco', 'vd-ondas'], 'Un día en AURA', 'La vida en el salón,<br><em>en movimiento.</em>', 'Lavado, color, secado y ondas: así se ve el trabajo cuando nadie posa.')
+    live = clips_sec(['vd-lavado-ducha', 'vd-rizos-difusor', 'vd-color-pincel', 'vd-ondas'], 'Un día en AURA', 'La vida en el salón,<br><em>en movimiento.</em>', 'Lavado, rizos, color y ondas: así se ve el trabajo cuando nadie posa.')
+    mirror = clips_sec(['vd-espejo', 'vd-risa', 'vd-peinado-clienta'], 'El momento del espejo', 'El instante<br><em>de mirarse.</em>', 'Lo mejor de cada cita: cuando termina y te ves por primera vez. Tres reacciones reales, sin guion.')
     bridal = (f'<section class="section bridal pearl"><span class="watermark" aria-hidden="true">Sí, quiero</span><div class="wrap bridal-grid"><div class="trio reveal"><figure class="arch t1">{img("ft-novia-retrato-1", "Novia con flequillo y maquillaje natural entre listones de madera")}</figure><figure class="arch t2">{img("ft-novia-vestido-cola", "Novia con vestido de sirena en el salón")}</figure><figure class="arch t3">{img("ft-prueba-novia-5", "Maquillando a la novia en la prueba")}</figure></div>'
               f'<div class="reveal" style="--d:.15s">{kicker("Novias + invitadas")}<h2>Ese día.<br><em>Tan tú.</em></h2><p style="margin-top:26px;max-width:46ch">Que el peinado acompañe tu sonrisa. Que el maquillaje siga hablando de ti. Preparamos los detalles, con prueba y con tiempo, para que tú te dediques a vivirlos.</p><p style="margin-top:14px;max-width:46ch"><strong>¿Prefieres que vayamos a ti?</strong> Existe la posibilidad de desplazamiento a domicilio: consulta precios y disponibilidad.</p><div class="actions">{link("novias", "Vamos a preparar tu día", "btn btn--em")}</div></div></div></section>')
     brands = (f'<section class="section"><div class="wrap"><div class="section-head reveal"><div>{kicker("Marcas con criterio")}<h2>Lo que usamos,<br><em>lo explicamos.</em></h2></div><p>Pregunta por la fórmula concreta: composición y propiedades varían entre productos.</p></div>'
@@ -720,7 +750,7 @@ def home():
         ('Te escuchamos', 'Miramos tu cabello y acordamos la propuesta antes de empezar.'),
         ('Disfruta y llévate tu rutina', 'Resultado, consejos y cuidado para casa.')],
         'Tu primera visita', 'Así será<br><em>tu primera vez.</em>', 'Sin sorpresas: sabrás qué pasa en cada momento.', cta=book('Pedir mi primera cita'), sid='primera-visita')
-    return covers(h) + ticker + manifesto + pillars + services + tf + space + story + live + bridal + brands + team + steps + reviews() + ig_wall() + quiz_sec() + faq
+    return covers(h) + ticker + manifesto + pillars + services + mirror + tf + space + story + live + bridal + brands + team + steps + reviews() + ig_wall() + quiz_sec() + faq
 
 
 
@@ -764,6 +794,9 @@ BRIDAL_EXTRA = (
     + '</div></div></div></section>')
 
 
+PELU_EXTRA = (f'<section class="section pearl" id="rizos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Rizos con su ritual")}<h2>El rizo,<br><em>con mimo y difusor.</em></h2></div><p>Secar, peinar y definir cada rizo con calma: así se trabaja el cabello rizado en el salón.</p></div>'
+              + works(['ft-rizos-peinado-1', 'ft-rizos-peinado-2', 'ft-difusor-1', 'ft-difusor-2', 'ft-difusor-3', 'ft-difusor-tumbada']) + '</div></section>')
+
 for slug, d in SERVICES.items():
     m = PAGE_MEDIA[slug]
     x = EXTRA[slug]
@@ -789,7 +822,7 @@ for slug, d in SERVICES.items():
     wk = (f'<section class="section" id="trabajos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Hecho en AURA")}<h2>El cuidado<br><em>toma forma.</em></h2></div>{link("galeria", "Ver todos los trabajos")}</div>{works(m["works"], five=len(m["works"]) == 5)}</div></section>')
     others = [s for s in SERVICES if s != slug][:3]
     rel = f'<section class="section pearl"><div class="wrap"><div class="section-head reveal"><div>{kicker("Sigue explorando")}<h2>También te<br><em>puede gustar.</em></h2></div></div>{svc_cards(others)}</div></section>'
-    page(slug, d['title'], d['intro'], h + nav + ticker + quote + (BRIDAL_EXTRA if slug == 'novias' else '') + pillars + explorer + steps + options + tf + mv + wk + faqs(d['faq'], dark=True) + rel)
+    page(slug, d['title'], d['intro'], h + nav + ticker + quote + (BRIDAL_EXTRA if slug == 'novias' else '') + pillars + explorer + steps + options + tf + (PELU_EXTRA if slug == 'peluqueria' else '') + mv + wk + faqs(d['faq'], dark=True) + rel)
 
 
 # ───────────── servicios ─────────────
@@ -811,7 +844,9 @@ page('salon', 'El salón y su equipo', 'Conoce a las tres profesionales de AURA 
        f'<div class="wrap"><div class="stats"><div><strong data-count="20">0<small>+</small></strong><span>Años de experiencia</span></div><div><strong data-count="3">0</strong><span>Profesionales</span></div><div><strong data-count="2">0</strong><span>Años en El Sauzal</span></div><div><strong>Tú</strong><span>En el centro de cada decisión</span></div></div></div></section>'
      + f'<section class="section pearl"><div class="wrap team-grid"><div class="team-photo reveal"><div class="frame">{img("equipo", "Las tres profesionales de AURA")}</div><div class="small">{img("aniversario-anabel", "Anabel en el aniversario del salón")}</div></div><div class="reveal" style="--d:.15s">{kicker("Las tres de AURA")}<h2>Un equipo,<br><em>una misma mirada.</em></h2><p style="margin-top:26px">Escuchar, asesorar y atender de forma personal: esa es nuestra forma de trabajar. El equipo sigue formándose y participa en eventos de marcas profesionales, como el Experience Day de Arkhē Cosmetics que acogimos en el salón.</p><p>Cuando celebramos los dos años del salón lo hicimos como más nos gusta: con quienes nos acompañan.</p><div class="actions">{book("Quiero conocerlas")}</div></div></div></section>'
      + f'<section class="section dark grain"><div class="wrap"><div class="section-head reveal"><div>{kicker("Un espacio con raíces")}<h2>Madera, verde<br><em>y buenas conversaciones.</em></h2></div><p>Los listones de nogal, las plantas y los detalles de AURA acompañan cada visita.</p></div><div class="mosaic"><figure class="m1 reveal-img">{img("arkhe-expositor", "Expositor Arkhē entre listones de madera y plantas")}<figcaption>Listones de nogal</figcaption></figure><figure class="m2 reveal-img" style="--d:.1s">{img("letrero-2", "Letrero de AURA")}<figcaption>El letrero AURA</figcaption></figure><figure class="m5 reveal-img" style="--d:.25s">{img("lavado", "Una clienta en el lavacabezas con el espejo del salón al fondo")}<figcaption>Un momento de calma</figcaption></figure></div></div></section>'
-     + clips_sec(['vd-espejo', 'vd-camara', 'vd-secado'], 'Un rato en el salón', 'Entra y<br><em>mira a tu alrededor.</em>', 'Mármol veteado, listones de nogal y las manos del equipo trabajando, también tras las cámaras.', cls='section dark grain')
+     + f'<section class="section pearl" id="puerta"><div class="wrap"><div class="section-head reveal"><div>{kicker("Las tres de AURA")}<h2>Te esperamos<br><em>en la puerta.</em></h2></div><p>Anabel y sus dos compañeras, en la entrada del salón de la avenida Inmaculada Concepción.</p></div><figure class="door reveal">{img("ft-equipo-puerta", "Las tres profesionales de AURA delante de la puerta del salón, con globos verdes")}</figure></div></section>'
+     + f'<section class="section dark grain" id="calma"><div class="wrap"><div class="section-head reveal"><div>{kicker("Un momento de calma")}<h2>El lavado,<br><em>sin prisas.</em></h2></div><p>Masaje, agua templada y producto profesional: uno de los ratos que más se agradecen.</p></div>' + works(['ft-lavado-masaje', 'ft-lavado-sala-1', 'ft-lavado-sala-2', 'ft-lavado-sala-3', 'ft-lavado-cenital', 'ft-lavado-arkhe-2']) + '</div></section>'
+     + clips_sec(['vd-cabina-espejo', 'vd-lavado-ducha', 'vd-camara'], 'Un rato en el salón', 'Entra y<br><em>mira a tu alrededor.</em>', 'Mármol veteado, listones de nogal y las manos del equipo trabajando, también tras las cámaras.', cls='section dark grain')
      + f'<section class="section"><div class="wrap"><div class="section-head reveal"><div>{kicker("Nuestros imprescindibles")}<h2>Una manera<br><em>de hacer las cosas.</em></h2></div></div><div class="options">'
      + ''.join(f'<article class="option reveal" style="--d:{i * .1}s"><span class="nr">0{i + 1}</span><h3>{t}</h3><p>{p}</p></article>' for i, (t, p) in enumerate([('Escuchar de verdad', 'Tu rutina, tus gustos y tus dudas tienen sitio. Empezamos por entender qué quieres cambiar y qué quieres conservar.'), ('Elegir con criterio', 'Valoramos el cabello y explicamos las opciones. Puedes preguntar por los productos y las características de cada fórmula.'), ('Acogerte como eres', 'Somos un salón unisex para todas las personas, identidades y edades. Un trato respetuoso y cercano, donde cada persona pueda expresarse con tranquilidad.')]))
      + '</div></div></section>' + reviews()
@@ -833,7 +868,7 @@ page('galeria', 'Trabajos reales de AURA', 'Explora fotografías reales de color
          _gtab('Salón', 'letrero-1', 'El letrero de AURA', 'El espacio, el equipo y los productos: madera, plantas y luz cálida.', 'Así es el sitio donde te esperamos.', 'Salón')],
          'Elige por dónde empezar', 'Cinco formas<br><em>de mirar el álbum.</em>', 'Elige una categoría y salta directamente a sus fotos.', sid='descubrir')
      + f'<section class="section pearl" id="album"><div class="wrap"><div class="section-head reveal"><div>{kicker("Fotografías reales del salón")}<h2>Explora.<br><em>Encuentra tu inspiración.</em></h2></div><p>Pulsa una foto para verla de cerca y acceder a su publicación original.</p></div>{gallery(GALLERY)}<p class="gallery-disclaimer">Selección de fotografías publicadas por AURA en Instagram y en su ficha pública. El color puede variar según la luz y la pantalla.</p></div></section>'
-     + clips_sec(['vd-lavado', 'vd-secado', 'vd-secado-2', 'vd-color-cuenco', 'vd-ondas', 'vd-espejo', 'vd-cambio-look', 'vd-tratamiento', 'vd-maquillaje', 'vd-novia', 'vd-expositor', 'vd-estanteria', 'vd-producto', 'vd-camara', 'vd-sesion', 'vd-resultados'], 'Álbum en vídeo', 'El salón,<br><em>en movimiento.</em>', 'Dieciséis fragmentos del día a día: lavado, color, cambios de look, novias, producto y detrás de las cámaras.', cls='section dark grain', sid='videos')
+     + clips_sec(['vd-lavado-ducha', 'vd-rizos-difusor', 'vd-rizos-peinado', 'vd-color-pincel', 'vd-secado-rubio', 'vd-cabina-espejo', 'vd-espejo', 'vd-risa', 'vd-peinado-clienta', 'vd-ondas', 'vd-resultado-moreno', 'vd-bob-negro', 'vd-retrato-bob', 'vd-resultados', 'vd-resultados-2', 'vd-tratamiento', 'vd-novia', 'vd-novia-retrato', 'vd-expositor-arkhe', 'vd-acond-planta', 'vd-champu-cr', 'vd-estanteria', 'vd-producto', 'vd-camara', 'vd-sesion', 'vd-fachada-modelo', 'vd-modelo-puerta', 'vd-modelo-calle'], 'Álbum en vídeo', 'El salón,<br><em>en movimiento.</em>', 'Veintiocho fragmentos del día a día. Toca uno para verlo en grande.', cls='section dark grain', sid='videos', ccls='zoomable')
      + pillars_sec([
          ('Fotos reales', 'Trabajos del salón, no imágenes de catálogo.', 'camera'),
          ('Con su origen', 'Cada foto enlaza a su publicación original.', 'check'),
@@ -854,7 +889,7 @@ page('galeria', 'Trabajos reales de AURA', 'Explora fotografías reales de color
 page('cuidados', 'Cuidado en casa', 'Productos profesionales y una rutina capilar personalizada con el asesoramiento de AURA Organic Salón.',
      hero('cuidados', 'Cuidarte, también en casa', 'El cuidado\nva contigo.', 'Tu cabello sigue contigo después de la cita. Te ayudamos a elegir una rutina coherente, sencilla y adaptada a lo que necesita.', crumb='Cuidado en casa')
      + f'<section class="section" id="descubrir"><div class="wrap editorial"><div class="photo reveal"><div class="frame">{img("arkhe-expositor", "Expositor de productos de cuidado capilar en AURA")}</div></div><div class="reveal" style="--d:.12s">{kicker("Menos improvisar, más entender")}<h2>Lo que le va bien<br><em>a tu cabello.</em></h2><p>Una rutina útil no tiene por qué ser larga. El tipo de cabello, el color y la frecuencia de lavado ayudan a elegir qué productos tienen sentido y cómo utilizarlos.</p><p>En el salón encontrarás líneas profesionales como Arkhē (por ejemplo, Full Recovery para fortalecer y nutrir), Organic Care, Olaplex, Tahe, BK o Eco Cosmetic. Consulta al equipo la gama disponible y el producto concreto recomendado para tu caso: la composición y las propiedades varían entre fórmulas.</p><p>No todas las líneas ni todos los productos tienen las mismas características de origen natural. Puedes pedir información sobre ingredientes, indicaciones y modo de uso antes de comprar.</p><div class="actions">{book("Quiero una recomendación", "Asesoramiento personalizado")}</div></div></div></section>'
-     + f'<section class="section dark grain" id="arkhe"><div class="wrap"><div class="section-head reveal"><div>{kicker("Arkhē, de cerca")}<h2>Los productos<br><em>que encontrarás.</em></h2></div><p>Champú, acondicionador y mascarilla de la línea que usamos y recomendamos en el salón.</p></div>' + works(['ft-arkhe-champu-planta-1', 'ft-arkhe-acondicionador-planta', 'ft-arkhe-champu-crema', 'ft-arkhe-champu-planta-2', 'ft-arkhe-acondicionador-1', 'ft-arkhe-champu-planta-3', 'ft-arkhe-acondicionador-2', 'ft-arkhe-mascarilla']).replace('class="works"', 'class="works four"') + clips(['vd-expositor', 'vd-estanteria', 'vd-producto'], 'after') + '</div></section>'
+     + f'<section class="section dark grain" id="arkhe"><div class="wrap"><div class="section-head reveal"><div>{kicker("Arkhē, de cerca")}<h2>Los productos<br><em>que encontrarás.</em></h2></div><p>Champú, acondicionador y mascarilla de la línea que usamos y recomendamos en el salón.</p></div>' + works(['ft-arkhe-champu-planta-1', 'ft-arkhe-acondicionador-planta', 'ft-arkhe-champu-crema', 'ft-arkhe-champu-planta-2', 'ft-arkhe-acondicionador-1', 'ft-arkhe-champu-planta-3', 'ft-arkhe-acondicionador-2', 'ft-arkhe-mascarilla', 'ft-arkhe-acond-bandeja', 'ft-arkhe-hydrate', 'ft-arkhe-repair', 'ft-lavado-arkhe']).replace('class="works"', 'class="works four"') + clips(['vd-expositor-arkhe', 'vd-acond-planta', 'vd-champu-cr'], 'after') + '</div></section>'
      + f'<section class="section dark grain"><div class="wrap"><div class="section-head reveal"><div>{kicker("Tu rutina, con intención")}<h2>Cuatro gestos<br><em>para empezar.</em></h2></div></div><div class="care-grid">'
      + ''.join(f'<article class="reveal" style="--d:{i * .1}s"><span>{a}</span><h3>{b}</h3><p>{c}</p></article>' for i, (a, b, c) in enumerate([('Lavar', 'Elige según tu cuero cabelludo.', 'La frecuencia y el champú deben encajar con tus necesidades. Aplica el producto como indique su fabricante y aclara bien.'), ('Acondicionar', 'Atiende medios y puntas.', 'Pregunta qué cuidado utilizar y cuánto tiempo dejarlo actuar. Más cantidad no siempre significa un mejor resultado.'), ('Proteger', 'Cuida el acabado al peinar.', 'Te orientamos sobre el uso de calor y el producto de protección adecuado. Evita concentrar calor de forma innecesaria.'), ('Revisar', 'Escucha cómo cambia tu cabello.', 'Si notas que la rutina deja de funcionar o has cambiado de color, coméntalo. Una recomendación puede necesitar ajustes.')]))
      + f'</div></div></section><section class="section"><div class="wrap"><div class="brand-row reveal"><span>Arkhē</span><span>Tahe</span><span>Organic Care</span><span>Olaplex</span><span>BK</span><span>Eco Cosmetic</span><span>GHD</span></div><div class="prod-row"><figure class="reveal-img">{img("arkhe-producto", "Productos Arkhē")}<figcaption>Arkhē</figcaption></figure><figure class="reveal-img" style="--d:.1s">{img("real-08", "Productos Organic Care")}<figcaption>Organic Care</figcaption></figure><figure class="reveal-img" style="--d:.2s">{img("olaplex", "Línea Olaplex")}<figcaption>Olaplex</figcaption></figure><figure class="reveal-img" style="--d:.3s">{img("plastica", "Productos de cuidado capilar Eco Cosmetic")}<figcaption>Eco Cosmetic</figcaption></figure></div></div></section>'
@@ -878,7 +913,7 @@ page('contacto', 'Contacto y citas', 'Pide cita en AURA Organic Salón: 642 63 6
          ('Espacio seguro', 'Amigable con la comunidad LGBTQ+ y espacio seguro para personas trans.', 'heart')],
          'Todo pensado para ti', 'Para que venir<br><em>sea fácil.</em>', 'Información de la ficha del salón en Google.', cls='', dense=True,
          note='Según la ficha de Google del salón (consulta del 20 de noviembre de 2026). Si tienes una necesidad concreta, cuéntanosla al reservar.')
-     + clips_sec(['vd-sesion'], 'Ya casi estás', 'Esta es<br><em>nuestra puerta.</em>', 'Un día de fotos frente al salón, en la avenida Inmaculada Concepción.')
+     + clips_sec(['vd-fachada-modelo', 'vd-sesion'], 'Ya casi estás', 'Esta es<br><em>nuestra puerta.</em>', 'Un día de fotos frente al salón, en la avenida Inmaculada Concepción.')
      + f'<section class="section pearl"><div class="wrap"><div class="section-head reveal"><div>{kicker("Así nos reconocerás")}<h2>Busca el letrero<br><em>de AURA.</em></h2></div><p>El rótulo «Peluquería y Estética Unisex» y el logo de AURA te indican la entrada, en la avenida Inmaculada Concepción.</p></div><div class="facade"><div class="reveal-img">{img("fachada-clienta-2", "Clienta en la entrada del salón, con el rótulo Peluquería y Estética Unisex")}</div><div class="reveal-img" style="--d:.12s">{img("real-13", "Fachada de AURA Organic Salón")}</div></div></div></section>'
      + f'<section class="section"><div class="wrap contact-grid"><div class="reveal">{kicker("Aquí estamos")}<h2>En el corazón<br><em>de El Sauzal.</em></h2><p style="margin-top:22px">Una visita para cuidarte en el norte de Tenerife. Consulta la ruta desde tu ubicación y organiza tu llegada con tiempo.</p></div><div class="map-card reveal" style="--d:.15s"><span class="pin">AURA</span><h3>Av. Inmaculada Concepción, 42</h3><p>38360 El Sauzal · Tenerife</p><div class="actions" style="margin-top:20px">{ext(GOOGLE, "Abrir en Google Maps", "btn")}</div></div></div></section>'
      + steps_sec([
