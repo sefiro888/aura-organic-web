@@ -135,9 +135,6 @@ NEW_GALLERY = [
 GALLERY = NEW_GALLERY + GALLERY
 
 PAIRS = {
-    'cobre-brillo': 'Cobre con más luz y degradado',
-    'rizos-dorados': 'Rizos con reflejos dorados',
-    'castano-suave': 'Castaño con reflejos suaves',
     'ondulado-liso': 'De ondas a un liso largo y brillante',
     'bob-miel': 'Un bob con reflejos miel',
     'rizos': 'Rizos con matiz y definición',
@@ -175,13 +172,13 @@ HERO = {  # slug: (posición del fondo, arco grande, arco pequeño)
 
 PAGE_MEDIA = {  # fotos de apoyo por servicio: secciones (2), trabajos, antes/después
     'peluqueria': dict(sec=['largo-reflejos', 'bob-miel'], works=['corte-pixie', 'bob-rubio', 'castano-claro', 'ft-rizos-grises-1', 'ft-rizos-grises-2', 'ft-rizos-proceso-1', 'ft-rizos-proceso-2', 'ft-bob-rubio-salon', 'ft-cobre-2'],
-                       pairs=['rizos-dorados', 'bob-miel', 'corto', 'fantasia', 'reflejos']),
+                       pairs=['bob-miel', 'corto', 'fantasia', 'reflejos']),
     'coloracion': dict(sec=['cobrizo', 'rubio-capas'], works=['balayage', 'ondas-castano', 'moreno-liso', 'ft-rubio-perfil', 'ft-cobre-1', 'ft-cobre-3', 'ft-cobre-salon', 'ft-colorista-aplicando', 'ft-estilista-espejo'],
-                       pairs=['cobre-brillo', 'castano-suave', 'castano', 'castano-rojizo', 'fantasia', 'capas', 'rubio-raiz']),
+                       pairs=['castano', 'castano-rojizo', 'fantasia', 'capas', 'rubio-raiz']),
     'rubios': dict(sec=['rubio-ondas', 'bob-rubio'], works=['rubio-capas', 'largo-reflejos', 'rubio-rizos', 'ft-ondas-balayage', 'ft-rizos-proceso-3', 'ft-bob-rubio-salon', 'ft-bob-rubio-espalda', 'ft-rubio-perfil', 'ft-recogido-mechas'],
                    pairs=['rubio-raiz', 'rubio-claro', 'capas', 'reflejos']),
     'keratina': dict(sec=['letrero-liso', 'keratina-bk'], works=['moreno-liso', 'alisado-hialuronico', 'liso-oscuro', 'ft-liso-castano-1', 'ft-liso-castano-2', 'ft-cobre-2', 'ft-bob-castano-papel', 'ft-lavado-masaje', 'ft-lavado-arkhe-2'],
-                     pairs=['castano-suave', 'ondulado-liso', 'azul-negro', 'castano-rojizo']),
+                     pairs=['ondulado-liso', 'azul-negro', 'castano-rojizo']),
     'caviar': dict(sec=['lavado', 'ft-lavado-masaje'], works=[], pairs=[]),
     'estetica': dict(sec=['opi-repair', 'unas-puesto'], works=['real-12', 'real-05', 'real-06', 'ft-maquillaje-brocha', 'ft-maquillaje-trabajo', 'ft-maquillaje-peinado'], pairs=[]),
     'novias': dict(sec=['recogido-1', 'recogido-trenza'],
@@ -723,7 +720,7 @@ def home():
                  f'<div class="duo reveal" style="--d:.15s"><figure class="arch a1">{img("equipo", "Las tres profesionales de AURA Organic Salón")}</figure><figure class="arch a2">{img("letrero-1", "El letrero circular de AURA sobre los listones de madera")}</figure><p class="tag">«Tu pelo no es uno más.»</p></div></div>'
                  f'<div class="stats"><div><strong data-count="20">0<small>+</small></strong><span>Años de oficio</span></div><div><strong data-count="3">0</strong><span>Profesionales</span></div><div><strong data-count="4.8">0</strong><span>En Google · 32 reseñas</span></div><div><strong data-count="2">0</strong><span>Años de este sueño</span></div></div></div></section>')
     services = (f'<section class="section dark grain" id="rituales"><div class="wrap"><div class="section-head reveal"><div>{kicker("Elige tu próximo ritual")}<h2>¿Qué te<br><em>apetece sentir?</em></h2></div><p>El cuidado cambia contigo. Explora tu lado AURA.</p></div>{svc_cards(list(SERVICES))}<div class="svc-more">{link("servicios", "Toda nuestra carta")}</div></div></section>')
-    tf = transform(['cobre-brillo', 'rizos-dorados', 'castano-suave', 'ondulado-liso', 'bob-miel', 'rubio-raiz', 'capas', 'azul-negro', 'rizos', 'castano-rojizo', 'fantasia'], link_html=f'<div class="actions">{link("galeria", "Ver más trabajos")}</div>')
+    tf = transform(['ondulado-liso', 'bob-miel', 'rubio-raiz', 'capas', 'azul-negro', 'rizos', 'castano-rojizo', 'fantasia'], link_html=f'<div class="actions">{link("galeria", "Ver más trabajos")}</div>')
     space = (f'<section class="section dark grain"><div class="wrap"><div class="text-two reveal"><div>{kicker("Un espacio con raíces")}<h2>Madera, verde<br><em>y buenas<br>conversaciones.</em></h2></div>'
              f'<div><p>Listones de nogal, plantas, luz cálida y un letrero que te da la bienvenida. Queremos que tu visita tenga algo de pausa y mucho de cuidado personal.</p><ul class="checks"><li>Salón unisex: todas las personas, identidades y edades.</li><li>Productos profesionales de marcas como Arkhē, Olaplex, OPI o Masglo.</li><li>Un diagnóstico antes de decidir: escuchamos y miramos tu cabello.</li></ul></div></div>'
              f'<div class="mosaic"><figure class="m1 reveal-img">{img("arkhe-expositor", "Expositor Arkhē entre listones de madera y plantas")}<figcaption>Madera y producto profesional</figcaption></figure>'
@@ -768,7 +765,7 @@ def home():
 # ───────────── páginas de servicio ─────────────
 EXTRA = {
     'peluqueria': dict(
-        tabs=['largo-reflejos', 'bob-miel', 'corte-pixie', 'lavado'],
+        tabs=['largo-reflejos', 'bob-miel', 'ft-lavado-masaje', 'ft-arkhe-hydrate'],
         pillars=[('Unisex', 'Un salón para todas las personas, identidades y edades.'), ('Diagnóstico', 'Miramos tu cabello antes de decidir nada.'), ('Producto profesional', 'Líneas como Arkhē u Olaplex, explicadas.'), ('Rutina clara', 'Pasos útiles, sin añadir de más.')],
         steps=[('Conversación', 'Nos cuentas qué te gusta, qué te cuesta y qué cambio tienes en mente.'), ('Diagnóstico', 'Observamos textura, fibra y trabajos anteriores.'), ('Propuesta', 'Te explicamos el corte, el color o el cuidado antes de empezar.'), ('Acabado y rutina', 'Te mostramos cómo mantenerlo en casa con gestos sencillos.')]),
     'coloracion': dict(
@@ -788,7 +785,7 @@ EXTRA = {
         pillars=[('En frío', 'Sin el calor directo de una plancha convencional.'), ('Ultrasonidos', 'Ayudan a favorecer la penetración del producto.'), ('Infrarrojos', 'Complementan el proceso de hidratación.'), ('Fibra cuidada', 'Hidratación y cuidado del cabello, a tu medida.')],
         steps=[('Hablamos de tu cabello', 'Estado, tratamientos anteriores y lo que buscas.'), ('Aplicamos Caviar', 'Preparamos el cabello con el tratamiento de hidratación.'), ('Plancha de ultrasonidos', 'Ultrasonidos e infrarrojos, en frío, para potenciar el cuidado.'), ('Acabado y consejos', 'Te orientamos para mantener la suavidad en casa.')]),
     'estetica': dict(
-        tabs=['opi-repair', 'real-05', 'real-12'],
+        tabs=['real-12', 'unas-puesto', 'ft-maquillaje-brocha'],
         pillars=[('Manos y pies', 'Manicura y pedicura con esmaltes como OPI o Masglo vegano.'), ('Maquillaje', 'Una propuesta personal para tu celebración.'), ('Depilación con hilo', 'Precisión para las zonas del rostro.')],
         steps=[('Elegimos el cuidado', 'Cuéntanos qué te apetece o qué notas en tu piel.'), ('Valoración previa', 'Comentamos sensibilidades, antecedentes y preparación.'), ('Tu momento', 'Un rato tranquilo, con el tiempo acordado.'), ('Recomendaciones', 'Consejos para que el resultado te acompañe en casa.')]),
     'novias': dict(
