@@ -516,7 +516,7 @@ ICONS.update({
 })
 
 
-IMG_ICONS = set('leaf palette strand search scissors dryer calendar check bottle shower smooth sun people layers steps shield hand brush thread mirror comb chat lotus camera heart sparkle'.split())
+IMG_ICONS = set('leaf palette strand search scissors dryer calendar check bottle shower smooth sun people layers steps shield hand brush thread mirror comb chat lotus camera heart sparkle access card clock mail phone pin smile wc wifi'.split())
 
 
 def ico(title, key=None):
