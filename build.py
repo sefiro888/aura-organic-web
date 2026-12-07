@@ -153,7 +153,7 @@ PAIRS = {
 }
 
 CARD = {'peluqueria': 'largo-reflejos', 'coloracion': 'ritual-color', 'rubios': 'rubio-rizos',
-        'keratina': 'liso-oscuro', 'estetica': 'real-12', 'novias': 'novia-1'}
+        'keratina': 'liso-oscuro', 'caviar': 'lavado', 'estetica': 'real-12', 'novias': 'novia-1'}
 
 HERO = {  # slug: (posición del fondo, arco grande, arco pequeño)
     'index': ('62% 40%', 'letrero-ondas', 'balayage'),
@@ -162,6 +162,7 @@ HERO = {  # slug: (posición del fondo, arco grande, arco pequeño)
     'coloracion': ('58% 40%', 'ritual-color', 'cobrizo'),
     'rubios': ('70% 30%', 'rubio-rizos', 'balayage'),
     'keratina': ('30% 50%', 'liso-oscuro', 'letrero-liso'),
+    'caviar': ('50% 40%', 'ft-lavado-cenital', 'ft-lavado-masaje'),
     'estetica': ('80% 60%', 'unas-puesto', 'real-12'),
     'novias': ('68% 20%', 'novia-1', 'recogido-1'),
     'salon': ('50% 50%', 'equipo', 'letrero-1'),
@@ -181,14 +182,15 @@ PAGE_MEDIA = {  # fotos de apoyo por servicio: secciones (2), trabajos, antes/de
                    pairs=['rubio-raiz', 'rubio-claro', 'capas', 'reflejos']),
     'keratina': dict(sec=['letrero-liso', 'keratina-bk'], works=['moreno-liso', 'alisado-hialuronico', 'liso-oscuro', 'ft-liso-castano-1', 'ft-liso-castano-2', 'ft-cobre-2', 'ft-bob-castano-papel', 'ft-lavado-masaje', 'ft-lavado-arkhe-2'],
                      pairs=['castano-suave', 'ondulado-liso', 'azul-negro', 'castano-rojizo']),
+    'caviar': dict(sec=['lavado', 'ft-lavado-masaje'], works=[], pairs=[]),
     'estetica': dict(sec=['opi-repair', 'unas-puesto'], works=['real-12', 'real-05', 'real-06', 'ft-maquillaje-brocha', 'ft-maquillaje-trabajo', 'ft-maquillaje-peinado'], pairs=[]),
     'novias': dict(sec=['recogido-1', 'recogido-trenza'],
                    works=['recogido-2', 'novia-maquillaje', 'invitada-sombrero', 'trenza-corta', 'semirrecogido', 'ft-recogido-bajo'], pairs=[]),
 }
 PAGE_CLIPS = {'peluqueria': ['vd-rizos-peinado', 'vd-secado-rubio', 'vd-cabina-espejo'], 'coloracion': ['vd-color-pincel', 'vd-resultado-moreno', 'vd-bob-negro'],
-              'rubios': ['vd-secado-rubio', 'vd-ondas', 'vd-resultados'], 'keratina': ['vd-tratamiento', 'vd-lavado-ducha'],
+              'rubios': ['vd-secado-rubio', 'vd-ondas', 'vd-resultados'], 'keratina': ['vd-tratamiento', 'vd-lavado-ducha'], 'caviar': ['vd-plancha-ultrasonidos'],
               'estetica': ['vd-novia', 'vd-novia-retrato'], 'novias': ['vd-espejo', 'vd-novia-retrato']}
-CLIP_TITLE = {'vd-secado': 'Cambios de look, antes y después', 'vd-secado-2': 'El equipo, el color y la sonrisa', 'vd-lavado': 'Lavado, rizos y resultado',
+CLIP_TITLE = {'vd-plancha-ultrasonidos': 'Plancha de ultrasonidos e hidratación Caviar', 'vd-secado': 'Cambios de look, antes y después', 'vd-secado-2': 'El equipo, el color y la sonrisa', 'vd-lavado': 'Lavado, rizos y resultado',
               'vd-estanteria': 'Arkhē, color y producto', 'vd-color-cuenco': 'Lavado, color y resultado', 'vd-expositor': 'Arkhē y resultados reales',
               'vd-producto': 'Arkhē, de cerca', 'vd-cambio-look': 'De la calle al sillón', 'vd-tratamiento': 'Un tratamiento capilar en el lavacabezas',
               'vd-espejo': 'El momento de mirarse al espejo', 'vd-ondas': 'Ondas con movimiento', 'vd-maquillaje': 'La reacción, ante el espejo',
@@ -205,7 +207,7 @@ WORK_TITLE = {g[0]: g[1] for g in GALLERY}
 
 
 ICONS = {'people': '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19c.5-3.5 3-5.5 5.5-5.5s5 2 5.5 5.5"/><path d="M15 14c3 0 5 1.8 5.5 5"/>', 'search': '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/><path d="M8.5 11h5"/>', 'bottle': '<path d="M10 3h4v3h-4z"/><path d="M9 6h6l1 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M9 13h6"/>', 'sparkle': '<path d="M12 3c.8 4.5 2.5 6.2 7 7-4.5.8-6.2 2.5-7 7-.8-4.5-2.5-6.2-7-7 4.5-.8 6.2-2.5 7-7Z"/><path d="M19 17v4M17 19h4"/>', 'leaf': '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/>', 'palette': '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11Z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>', 'strand': '<path d="M3 9c3-4 6 4 9 0s6 4 9 0"/><path d="M3 15c3-4 6 4 9 0s6 4 9 0"/>', 'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', 'layers': '<path d="M12 4 3 9l9 5 9-5z"/><path d="M3 14l9 5 9-5"/>', 'steps': '<path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M17 5l3 3-3 3"/>', 'shield': '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>', 'calendar': '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>', 'smooth': '<path d="M3 8c6-2 12 2 18 0M3 12c6-2 12 2 18 0M3 16c6-2 12 2 18 0"/>', 'check': '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>', 'hand': '<path d="M8 12V6a1.5 1.5 0 0 1 3 0v5"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6-3 0-4.5-1.5-6-4l-1.5-3a1.5 1.5 0 0 1 2.5-1.5L8 14"/>', 'brush': '<path d="M20 4c-5 2-9 6-10.5 10"/><path d="M9.5 14c-2.5 0-3.5 2-3.5 4-1 0-2 .5-2 1.5C6 21 11 21 11 17c0-1.5-.5-2.5-1.5-3Z"/>', 'thread': '<path d="M3 18c4-13 14-13 18 0"/><path d="M8 11.5 6 8m10 3.500L18 8"/><circle cx="12" cy="9" r="1.2"/>', 'lotus': '<path d="M12 20c-4-2-6-6-6-10 3 1 5 3 6 6 1-3 3-5 6-6 0 4-2 8-6 10Z"/><path d="M12 16c-1-4 0-8 0-11 1 3 1 7 0 11Z"/>', 'mirror': '<circle cx="12" cy="10" r="6"/><path d="M12 16v5M9 21h6"/>', 'comb': '<path d="M4 8h16v3H4z"/><path d="M6 11v8M9 11v8M12 11v8M15 11v8M18 11v8"/>'}
-TITLE_ICON = {'Unisex': 'people', 'Diagnóstico': 'search', 'Producto profesional': 'bottle', 'Rutina clara': 'sparkle', 'Sin amoniaco': 'leaf', 'Tono a medida': 'palette', 'Raíz y canas': 'strand', 'Mantenimiento': 'sun', 'Matices': 'layers', 'Por etapas': 'steps', 'Fibra cuidada': 'shield', 'Revisiones': 'calendar', 'Menos encrespamiento': 'smooth', 'Sin promesas vacías': 'check', 'Rutina posterior': 'sparkle', 'Manos y pies': 'hand', 'Maquillaje': 'brush', 'Depilación con hilo': 'thread', 'La prueba': 'mirror', 'Peinado': 'comb', 'Invitadas': 'people'}
+TITLE_ICON = {'En frío': 'leaf', 'Ultrasonidos': 'layers', 'Infrarrojos': 'sun', 'Unisex': 'people', 'Diagnóstico': 'search', 'Producto profesional': 'bottle', 'Rutina clara': 'sparkle', 'Sin amoniaco': 'leaf', 'Tono a medida': 'palette', 'Raíz y canas': 'strand', 'Mantenimiento': 'sun', 'Matices': 'layers', 'Por etapas': 'steps', 'Fibra cuidada': 'shield', 'Revisiones': 'calendar', 'Menos encrespamiento': 'smooth', 'Sin promesas vacías': 'check', 'Rutina posterior': 'sparkle', 'Manos y pies': 'hand', 'Maquillaje': 'brush', 'Depilación con hilo': 'thread', 'La prueba': 'mirror', 'Peinado': 'comb', 'Invitadas': 'people'}
 
 
 def ico(title):
@@ -514,8 +516,14 @@ ICONS.update({
 })
 
 
+IMG_ICONS = set('leaf palette strand search scissors dryer calendar check bottle shower smooth sun people layers steps shield hand brush thread mirror comb chat lotus camera heart sparkle'.split())
+
+
 def ico(title, key=None):
-    body = ICONS[key or TITLE_ICON.get(title, 'sparkle')]
+    k = key or TITLE_ICON.get(title, 'sparkle')
+    if k in IMG_ICONS:
+        return f'<img src="assets/icons/ic-{k}.webp" alt="" width="112" height="112" loading="lazy" decoding="async">'
+    body = ICONS[k]
     body = re.sub(r'<(path|circle|rect) ', r'<\1 pathLength="1" ', body)
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{body}</svg>'
 
@@ -547,6 +555,7 @@ STEP_ICONS = {
     'coloracion': ['search', 'palette', 'brush', 'sun'],
     'rubios': ['search', 'steps', 'layers', 'calendar'],
     'keratina': ['chat', 'search', 'smooth', 'shield'],
+    'caviar': ['chat', 'search', 'sparkle', 'shield'],
     'estetica': ['chat', 'check', 'lotus', 'sparkle'],
     'novias': ['camera', 'mirror', 'calendar', 'heart'],
     'inicio': ['chat', 'calendar', 'search', 'sparkle'],
@@ -560,6 +569,7 @@ STEP_IMGS = {
     'coloracion': ['cobrizo', 'ritual-color', 'ondas-castano', 'moreno-liso'],
     'rubios': ['rubio-capas', 'rubio-ondas', 'balayage', 'bob-rubio'],
     'keratina': ['espejo-equipo', 'alisado-hialuronico', 'liso-oscuro', 'moreno-liso'],
+    'caviar': ['espejo-equipo', 'lavado', 'ft-lavado-masaje', 'ft-lavado-sala-1'],
     'estetica': ['unas-puesto', 'real-05', 'real-12', 'opi-jelly'],
     'novias': ['recogido-collage', 'novia-maquillaje', 'invitada-sombrero', 'novia-1'],
     'inicio': ['espejo-equipo', 'letrero-1', 'lavado', 'largo-reflejos'],
@@ -773,6 +783,10 @@ EXTRA = {
         tabs=['letrero-liso', 'liso-oscuro', 'alisado-hialuronico', 'moreno-liso'],
         pillars=[('Menos encrespamiento', 'Una melena más manejable y un acabado pulido.'), ('Diagnóstico', 'Revisamos la fibra y los servicios anteriores.'), ('Sin promesas vacías', 'El acabado depende de tu cabello y del producto.'), ('Rutina posterior', 'Instrucciones claras según la fórmula aplicada.')],
         steps=[('Tu objetivo', 'Suavizar, controlar el encrespamiento o buscar un efecto más liso.'), ('Diagnóstico de fibra', 'Preguntamos por decoloraciones, alisados y otros servicios.'), ('Protocolo', 'Aplicamos el tratamiento acordado y realizamos el acabado indicado.'), ('Cuidados', 'Cuándo lavar, qué productos usar y qué evitar.')]),
+    'caviar': dict(
+        tabs=['lavado', 'ft-lavado-masaje', 'ft-lavado-cenital', 'ft-lavado-sala-1'],
+        pillars=[('En frío', 'Sin el calor directo de una plancha convencional.'), ('Ultrasonidos', 'Ayudan a favorecer la penetración del producto.'), ('Infrarrojos', 'Complementan el proceso de hidratación.'), ('Fibra cuidada', 'Hidratación y cuidado del cabello, a tu medida.')],
+        steps=[('Hablamos de tu cabello', 'Estado, tratamientos anteriores y lo que buscas.'), ('Aplicamos Caviar', 'Preparamos el cabello con el tratamiento de hidratación.'), ('Plancha de ultrasonidos', 'Ultrasonidos e infrarrojos, en frío, para potenciar el cuidado.'), ('Acabado y consejos', 'Te orientamos para mantener la suavidad en casa.')]),
     'estetica': dict(
         tabs=['opi-repair', 'real-05', 'real-12'],
         pillars=[('Manos y pies', 'Manicura y pedicura con esmaltes como OPI o Masglo vegano.'), ('Maquillaje', 'Una propuesta personal para tu celebración.'), ('Depilación con hilo', 'Precisión para las zonas del rostro.')],
@@ -794,15 +808,18 @@ BRIDAL_EXTRA = (
     + '</div></div></div></section>')
 
 
+PLANCHA_SEC = ('<section class="section" id="caviar"><div class="wrap text-two"><div class="reveal">' + kicker('Hidratación Caviar') + '<h2>Plancha de ultrasonidos,<br><em>mimo en frío.</em></h2></div>'
+               '<div class="reveal" style="--d:.12s"><p>Ultrasonidos e infrarrojos, sin calor directo, para potenciar la hidratación Caviar y dejar el cabello más suave, cuidado y luminoso.</p>' + link('caviar', 'Conocer este tratamiento') + '</div></div></section>')
+
 PELU_EXTRA = (f'<section class="section pearl" id="rizos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Rizos con su ritual")}<h2>El rizo,<br><em>con mimo y difusor.</em></h2></div><p>Secar, peinar y definir cada rizo con calma: así se trabaja el cabello rizado en el salón.</p></div>'
-              + works(['ft-rizos-peinado-1', 'ft-rizos-peinado-2', 'ft-difusor-1', 'ft-difusor-2', 'ft-difusor-3', 'ft-difusor-tumbada']) + '</div></section>')
+              + works(['ft-rizos-peinado-1', 'ft-rizos-peinado-2', 'ft-difusor-1', 'ft-difusor-2', 'ft-difusor-3', 'ft-difusor-tumbada']) + '</div></section>' + PLANCHA_SEC)
 
 for slug, d in SERVICES.items():
     m = PAGE_MEDIA[slug]
     x = EXTRA[slug]
     h = hero(slug, d['eyebrow'], d['heading'], d['intro'], crumb=d['short'], chips=(('Con prueba', 'A domicilio', 'Invitadas') if slug == 'novias' else ('Con cita', 'Diagnóstico personalizado', 'El Sauzal')))
     nav = ('<nav class="page-index page-nav" aria-label="En esta página"><div class="wrap"><a href="#filosofia">El cuidado</a><a href="#descubrir">Qué incluye</a><a href="#cita">Tu cita</a><a href="#opciones">Tu propuesta</a>'
-           + ('<a href="#transformaciones">Antes y después</a>' if m['pairs'] else '') + '<a href="#trabajos">Trabajos reales</a><a href="#preguntas">Tus dudas</a>' + book('Consultar este servicio', d['title'], '') + '</div></nav>')
+           + ('<a href="#transformaciones">Antes y después</a>' if m['pairs'] else '') + ('<a href="#trabajos">Trabajos reales</a>' if m['works'] else '') + '<a href="#preguntas">Tus dudas</a>' + book('Consultar este servicio', d['title'], '') + '</div></nav>')
     words = ''.join(f'<span>{t}</span><b>✦</b>' for t, _ in x['pillars'])
     ticker = f'<div class="ticker" aria-hidden="true"><div>{words * 6}</div></div>'
     quote = f'<section class="quote-band emerald grain" id="filosofia"><div class="wrap reveal">{kicker("Nuestra forma de hacerlo")}<p>«{d["quote"]}»</p></div></section>'
@@ -819,7 +836,7 @@ for slug, d in SERVICES.items():
     options = f'<section class="section pearl" id="opciones"><div class="wrap"><div class="section-head reveal"><div>{kicker("A tu medida")}<h2>¿Por dónde<br><em>empezamos?</em></h2></div></div><div class="options">{opts}</div><p class="budget-note">Cada propuesta se valora de forma personal. Consulta el tiempo y el presupuesto antes de confirmar tu cita.</p></div></section>'
     tf = transform(m['pairs']) if m['pairs'] else ''
     mv = clips_sec(PAGE_CLIPS[slug], cls='section dark grain') if slug in PAGE_CLIPS else ''
-    wk = (f'<section class="section" id="trabajos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Hecho en AURA")}<h2>El cuidado<br><em>toma forma.</em></h2></div>{link("galeria", "Ver todos los trabajos")}</div>{works(m["works"], five=len(m["works"]) == 5)}</div></section>')
+    wk = '' if not m['works'] else (f'<section class="section" id="trabajos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Hecho en AURA")}<h2>El cuidado<br><em>toma forma.</em></h2></div>{link("galeria", "Ver todos los trabajos")}</div>{works(m["works"], five=len(m["works"]) == 5)}</div></section>')
     others = [s for s in SERVICES if s != slug][:3]
     rel = f'<section class="section pearl"><div class="wrap"><div class="section-head reveal"><div>{kicker("Sigue explorando")}<h2>También te<br><em>puede gustar.</em></h2></div></div>{svc_cards(others)}</div></section>'
     page(slug, d['title'], d['intro'], h + nav + ticker + quote + (BRIDAL_EXTRA if slug == 'novias' else '') + pillars + explorer + steps + options + tf + (PELU_EXTRA if slug == 'peluqueria' else '') + mv + wk + faqs(d['faq'], dark=True) + rel)
