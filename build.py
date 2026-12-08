@@ -5,7 +5,7 @@ import json
 import hashlib
 from urllib.parse import quote as urlquote
 import re
-from content import SERVICES, PA, GOOGLE, INSTAGRAM, FACEBOOK
+from content import SERVICES, PRECIOS, PA, GOOGLE, INSTAGRAM, FACEBOOK
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
@@ -155,6 +155,7 @@ CARD = {'peluqueria': 'largo-reflejos', 'coloracion': 'ritual-color', 'rubios': 
 HERO = {  # slug: (posición del fondo, arco grande, arco pequeño)
     'index': ('62% 40%', 'letrero-ondas', 'balayage'),
     'servicios': ('50% 40%', 'ritual-color', 'real-12'),
+    'precios': ('50% 40%', 'cobrizo', 'ritual-color'),
     'peluqueria': ('40% 50%', 'largo-reflejos', 'bob-miel'),
     'coloracion': ('58% 40%', 'ritual-color', 'cobrizo'),
     'rubios': ('70% 30%', 'rubio-rizos', 'balayage'),
@@ -274,10 +275,10 @@ def header(active):
     items = ''.join(f'<a href="{s}.html"' + (' aria-current="page"' if active == s else '') + f'>{t}</a>' for s, t in nav)
     mega = ''.join(f'<a href="{s}.html">{img(CARD[s], v["title"])}<span>{v["short"]}</span></a>' for s, v in SERVICES.items())
     chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-    in_services = active in SERVICES or active in ('servicios', 'cuidados')
+    in_services = active in SERVICES or active in ('servicios', 'cuidados', 'precios')
     sub = ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if active == k else '') + f'><span class="n">0{i + 1}</span><span class="t">{v["title"]}</span><small>{v["short"]}</small></a>' for i, (k, v) in enumerate(SERVICES.items()))
     macc = (f'<div class="m-acc{" open" if in_services else ""}"><button type="button" class="m-acc-btn" aria-expanded="{"true" if in_services else "false"}" aria-controls="m-services"><span>Servicios</span>{chev}</button>'
-            f'<div class="m-sub" id="m-services"><div class="m-sub-in"><a class="all" href="servicios.html"' + (' aria-current="page"' if active == 'servicios' else '') + f'>Toda la carta de cuidados <span aria-hidden="true">→</span></a>{sub}'
+            f'<div class="m-sub" id="m-services"><div class="m-sub-in"><a class="all" href="servicios.html"' + (' aria-current="page"' if active == 'servicios' else '') + f'>Toda la carta de cuidados <span aria-hidden="true">→</span></a><a class="all" href="precios.html"' + (' aria-current="page"' if active == 'precios' else '') + f'>Carta de precios <span aria-hidden="true">→</span></a>{sub}'
             f'<a class="more" href="cuidados.html"' + (' aria-current="page"' if active == 'cuidados' else '') + '>Cuidado en casa <span aria-hidden="true">→</span></a></div></div></div>')
     mitems = ''.join(macc if s == 'servicios' else f'<a href="{s}.html"' + (' aria-current="page"' if active == s else '') + f'>{t}</a>' for s, t in nav)
     phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>'
@@ -286,7 +287,7 @@ def header(active):
             f'<nav class="desktop-nav" aria-label="Navegación principal">{items}</nav>'
             f'<div class="header-actions"><a class="header-phone" href="tel:{TEL}">{phone}642 63 69 70</a>{book("Tu momento AURA")}<button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></div></div></header>'
             f'<div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Navegación móvil">{mitems}</nav>{social(labels=True)}<a class="btn" href="tel:{TEL}">Llamar · 642 63 69 70</a></div>'
-            f'<div class="service-menu" id="service-menu"><div class="wrap"><div>{kicker("Elige cómo cuidarte")}<h2>Un cuidado<br><em>muy tuyo.</em></h2>{link("servicios", "Todos los servicios")}</div><div class="mega-grid">{mega}</div></div></div><div class="reading-progress" aria-hidden="true"></div>')
+            f'<div class="service-menu" id="service-menu"><div class="wrap"><div>{kicker("Elige cómo cuidarte")}<h2>Un cuidado<br><em>muy tuyo.</em></h2>{link("servicios", "Todos los servicios")}<br>{link("precios", "Carta de precios")}</div><div class="mega-grid">{mega}</div></div></div><div class="reading-progress" aria-hidden="true"></div>')
 
 
 def closing():
@@ -795,6 +796,38 @@ EXTRA = {
 }
 ICON = {0: '✦', 1: '◐', 2: '❋', 3: '✺'}
 
+def price_card(b):
+    rows = ''.join(f'<li{" class=ask" if p == "Consultar" else ""}><span>{n}</span><i aria-hidden="true"></i><b>{p}</b></li>' for n, p in b['items'])
+    note = f'<p class="pc-note">{b["note"]}</p>' if b.get('note') else ''
+    cls = ('pcard hot reveal' if b['hot'] else 'pcard reveal') + (' wide' if len(b['items']) > 8 else '')
+    return (f'<article class="{cls}" id="p-{b["key"]}"><div class="pc-head"><span class="ico" aria-hidden="true">{ico(b["title"], b["icon"])}</span><div><small>{b["kick"]}</small><h3>{b["title"]}</h3></div></div>'
+            f'<ul class="price-list">{rows}</ul>{note}</article>')
+
+
+PRICE_KEYS = {  # qué tarjetas de la carta de precios se ven en cada página de servicio
+    'peluqueria': ['cortes', 'peinados', 'reparacion'],
+    'coloracion': ['color', 'mechas', 'reparacion'],
+    'rubios': ['mechas', 'color'],
+    'keratina': ['keratina', 'reparacion'],
+    'caviar': ['reparacion', 'keratina'],
+    'estetica': ['unas', 'hilo'],
+    'novias': ['eventos', 'peinados'],
+}
+PRICE_STRIP = PRICE_KEYS
+
+
+def price_strip(slug):
+    keys = PRICE_KEYS.get(slug)
+    if not keys:
+        return ''
+    by = {b['key']: b for b in PRECIOS}
+    cards = ''.join(price_card(by[k]) for k in keys)
+    return (f'<section class="section pearl" id="precios"><div class="wrap"><div class="section-head reveal"><div>{kicker("Precios")}<h2>Para que<br><em>sepas desde dónde.</em></h2></div>'
+            f'<p>Los precios de este cuidado, a la vista. Los «desde» y «consultar» se concretan al valorar tu caso.</p></div>'
+            f'<div class="pgrid">{cards}</div>'
+            f'<div class="actions" style="justify-content:center;margin-top:40px">{link("precios", "Ver la carta de precios completa", "btn")}{book("Consultar mi caso", SERVICES[slug]["title"], "link")}</div></div></section>')
+
+
 BRIDAL_EXTRA = (
     f'<section class="section pearl" id="novia-real"><div class="wrap"><div class="section-head reveal"><div>{kicker("Una novia en AURA")}<h2>La prueba,<br><em>el día antes del día.</em></h2></div><p>Peinado, maquillaje y mucha calma. Así preparamos a una novia en el salón, entre mármol, madera y verde.</p></div>'
     + works(['ft-novia-retrato-1', 'ft-novia-vestido-cola', 'ft-prueba-novia-1', 'ft-novia-vestido-1', 'ft-prueba-novia-2', 'ft-novia-retrato-2', 'ft-prueba-novia-3', 'ft-novia-vestido-2', 'ft-prueba-novia-4'])
@@ -811,11 +844,12 @@ PLANCHA_SEC = ('<section class="section" id="caviar"><div class="wrap text-two">
 PELU_EXTRA = (f'<section class="section pearl" id="rizos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Rizos con su ritual")}<h2>El rizo,<br><em>con mimo y difusor.</em></h2></div><p>Secar, peinar y definir cada rizo con calma: así se trabaja el cabello rizado en el salón.</p></div>'
               + works(['ft-rizos-peinado-1', 'ft-rizos-peinado-2', 'ft-difusor-1', 'ft-difusor-2', 'ft-difusor-3', 'ft-difusor-tumbada']) + '</div></section>' + PLANCHA_SEC)
 
+
 for slug, d in SERVICES.items():
     m = PAGE_MEDIA[slug]
     x = EXTRA[slug]
     h = hero(slug, d['eyebrow'], d['heading'], d['intro'], crumb=d['short'], chips=(('Con prueba', 'A domicilio', 'Invitadas') if slug == 'novias' else ('Con cita', 'Diagnóstico personalizado', 'El Sauzal')))
-    nav = ('<nav class="page-index page-nav" aria-label="En esta página"><div class="wrap"><a href="#filosofia">El cuidado</a><a href="#descubrir">Qué incluye</a><a href="#cita">Tu cita</a><a href="#opciones">Tu propuesta</a>'
+    nav = ('<nav class="page-index page-nav" aria-label="En esta página"><div class="wrap"><a href="#filosofia">El cuidado</a><a href="#descubrir">Qué incluye</a><a href="#cita">Tu cita</a><a href="#opciones">Tu propuesta</a>' + ('<a href="#precios">Precios</a>' if slug in PRICE_STRIP else '')
            + ('<a href="#transformaciones">Antes y después</a>' if m['pairs'] else '') + ('<a href="#trabajos">Trabajos reales</a>' if m['works'] else '') + '<a href="#preguntas">Tus dudas</a>' + book('Consultar este servicio', d['title'], '') + '</div></nav>')
     words = ''.join(f'<span>{t}</span><b>✦</b>' for t, _ in x['pillars'])
     ticker = f'<div class="ticker" aria-hidden="true"><div>{words * 6}</div></div>'
@@ -836,7 +870,7 @@ for slug, d in SERVICES.items():
     wk = '' if not m['works'] else (f'<section class="section" id="trabajos"><div class="wrap"><div class="section-head reveal"><div>{kicker("Hecho en AURA")}<h2>El cuidado<br><em>toma forma.</em></h2></div>{link("galeria", "Ver todos los trabajos")}</div>{works(m["works"], five=len(m["works"]) == 5)}</div></section>')
     others = [s for s in SERVICES if s != slug][:3]
     rel = f'<section class="section pearl"><div class="wrap"><div class="section-head reveal"><div>{kicker("Sigue explorando")}<h2>También te<br><em>puede gustar.</em></h2></div></div>{svc_cards(others)}</div></section>'
-    page(slug, d['title'], d['intro'], h + nav + ticker + quote + (BRIDAL_EXTRA if slug == 'novias' else '') + pillars + explorer + steps + options + tf + (PELU_EXTRA if slug == 'peluqueria' else '') + mv + wk + faqs(d['faq'], dark=True) + rel)
+    page(slug, d['title'], d['intro'], h + nav + ticker + quote + (BRIDAL_EXTRA if slug == 'novias' else '') + pillars + explorer + steps + options + price_strip(slug) + tf + (PELU_EXTRA if slug == 'peluqueria' else '') + mv + wk + faqs(d['faq'], dark=True) + rel)
 
 
 # ───────────── servicios ─────────────
@@ -844,11 +878,30 @@ extra = [('Corte y peinado', 'Forma, movimiento y un acabado adaptado a tu día 
          ('Cuidado en casa', 'Orientación sobre productos profesionales para tu rutina.')]
 page('servicios', 'La carta de cuidados', 'Todos los servicios de AURA: peluquería orgánica, color, rubios, keratina, estética, bienestar, novias y maquillaje.',
      hero('servicios', 'La carta AURA', 'Tu próximo\nritual.', 'Hay días para cambiar. Otros, para mantener lo que te gusta. Y otros, simplemente, para dedicarte tiempo. Encuentra aquí tu próximo momento AURA.', crumb='Servicios')
-     + f'<section class="section" id="descubrir"><div class="wrap"><div class="section-head reveal"><div>{kicker("Explora por cuidado")}<h2>Una carta.<br><em>Muchas formas de ser tú.</em></h2></div><p>Selecciona una especialidad para descubrir el proceso, los trabajos y las preguntas frecuentes.</p></div>{svc_cards(list(SERVICES))}</div></section>'
+     + f'<section class="section" id="descubrir"><div class="wrap"><div class="section-head reveal"><div>{kicker("Explora por cuidado")}<h2>Una carta.<br><em>Muchas formas de ser tú.</em></h2></div><p>Selecciona una especialidad para descubrir el proceso, los trabajos y las preguntas frecuentes.</p></div>{svc_cards(list(SERVICES))}<div class="actions" style="justify-content:center;margin-top:44px">{link("precios", "Ver la carta de precios", "btn")}</div></div></section>'
      + f'<section class="section dark grain"><div class="wrap"><div class="section-head reveal"><div>{kicker("También en AURA")}<h2>El detalle<br><em>lo cambia todo.</em></h2></div><p>Pregunta al equipo por estas opciones y combina tu visita según disponibilidad.</p></div><div class="options five">'
      + ''.join(f'<article class="option reveal" style="--d:{(i % 4) * .08}s;background:rgba(248,242,230,.05);color:var(--ivory)"><span class="nr">0{i + 1}</span><h3>{t}</h3><p style="color:rgba(248,242,230,.75)">{p}</p><div class="row">{book("Consultar", t, "link")}</div></article>' for i, (t, p) in enumerate(extra))
      + '</div></div></section>'
-     + faqs([('¿Qué servicio elijo si no lo tengo claro?', 'Elige asesoramiento personalizado. El equipo te escuchará y valorará contigo las opciones según tus necesidades.'), ('¿Cuánto tiempo dura una cita?', 'Depende del servicio y del trabajo acordado. Indica si tienes una hora límite al consultar disponibilidad para que el equipo pueda orientarte.'), ('¿Puedo conocer el presupuesto antes?', 'Sí. Cuéntanos qué necesitas y consulta el importe. Algunos trabajos requieren valorar el cabello o la zona antes de cerrar el presupuesto.')]))
+     + faqs([('¿Qué servicio elijo si no lo tengo claro?', 'Elige asesoramiento personalizado. El equipo te escuchará y valorará contigo las opciones según tus necesidades.'), ('¿Cuánto tiempo dura una cita?', 'Depende del servicio y del trabajo acordado. Indica si tienes una hora límite al consultar disponibilidad para que el equipo pueda orientarte.'), ('¿Puedo conocer el presupuesto antes?', 'Sí. Tienes la carta de precios publicada. Muchos importes son «desde»: algunos trabajos requieren valorar el cabello o la zona antes de cerrar el presupuesto.')]))
+
+
+# ───────────── carta de precios ─────────────
+hot = [b for b in PRECIOS if b['hot']]
+rest = [b for b in PRECIOS if not b['hot']]
+chips = ''.join(f'<a href="#p-{b["key"]}">{b["title"]}</a>' for b in PRECIOS)
+page('precios', 'Carta de precios', 'Precios de AURA Organic Salón: mechas, keratina, color, depilación a hilo, hidratación Caviar, cortes, peinados, novias, manicura y pedicura. El Sauzal, Tenerife.',
+     hero('precios', 'La carta de precios', 'Claro,\ncomo nos gusta.', 'Los precios de AURA, a la vista. Muchos son «desde»: el importe final depende de tu cabello y se confirma antes de empezar.', crumb='Precios', chips=('Pago con Bizum', 'Tarjeta y NFC', 'El Sauzal'))
+     + f'<nav class="pchips" aria-label="Ir a un servicio"><div class="wrap">{chips}</div></nav>'
+     + f'<section class="section" id="descubrir"><div class="wrap"><div class="section-head reveal"><div>{kicker("Lo que más cuidamos")}<h2>Mechas, keratina,<br><em>color y reparación.</em></h2></div><p>Nuestros servicios estrella, con su precio. En mechas, balayage y modelado el resultado se decide al criterio de la estilista.</p></div>'
+       f'<div class="pgrid">{"".join(price_card(b) for b in hot)}</div></div></section>'
+     + f'<section class="section pearl"><div class="wrap"><div class="section-head reveal"><div>{kicker("Y todo lo demás")}<h2>Cortes, peinados<br><em>y ocasiones.</em></h2></div><p>Para el día a día y para los días importantes.</p></div>'
+       f'<div class="pgrid">{"".join(price_card(b) for b in rest)}</div>'
+       f'<p class="budget-note">Precios en euros. «Consultar» significa que el importe depende de tu caso: escríbenos y te lo decimos sin compromiso.</p></div></section>'
+     + faqs([('¿Los precios son definitivos?', 'Los que llevan «desde» son el punto de partida: el importe final depende del largo, la densidad y el trabajo que acordemos. Te lo confirmamos antes de empezar.'),
+             ('¿Puedo pagar con Bizum?', 'Sí, recibimos Bizum. También tarjeta de crédito y débito y pago con el móvil por NFC.'),
+             ('¿Cuánto cuesta el color completo o los recogidos?', 'Dependen de tu cabello y del resultado que busques. Escríbenos por WhatsApp con una foto y te damos el importe.'),
+             ('¿La keratina cuánto cuesta?', 'Se cobra por gramos: 3,50 € el gramo. La cantidad depende del largo y la densidad de tu cabello, y te la calculamos antes de aplicarla.'),
+             ('¿Cuánto dura la hidratación Caviar?', 'Unos 20 minutos, con la plancha de ultrasonidos en frío. Desde 35 €.')], dark=True))
 
 
 # ───────────── el salón ─────────────
@@ -921,7 +974,7 @@ page('contacto', 'Contacto y citas', 'Pide cita en AURA Organic Salón: 642 63 6
          ('Acceso adaptado', 'Entrada, aparcamiento, asientos y aseo adaptados para sillas de ruedas, y bucle magnético.', 'access'),
          ('Wi‑Fi gratis', 'Para esperar con calma.', 'wifi'),
          ('Aseos unisex', 'Disponibles para la clientela.', 'wc'),
-         ('Pago fácil', 'Tarjetas de crédito y débito, y pago con el móvil por NFC.', 'card'),
+         ('Pago fácil', 'Tarjetas de crédito y débito, pago con el móvil por NFC y Bizum.', 'card'),
          ('Cita flexible', 'Se recomienda pedir cita, pero atienden sin cita si hay hueco.', 'calendar'),
          ('Apto para niños', 'Un salón adecuado para venir en familia.', 'smile'),
          ('Espacio seguro', 'Amigable con la comunidad LGBTQ+ y espacio seguro para personas trans.', 'heart')],
@@ -939,7 +992,7 @@ page('contacto', 'Contacto y citas', 'Pide cita en AURA Organic Salón: 642 63 6
      + faqs([('¿Se confirma la cita al rellenar el formulario?', 'No. El formulario prepara un mensaje que tú envías desde WhatsApp. La cita solo queda acordada cuando el equipo confirma día y hora.'),
              ('¿Puedo reservar por teléfono?', 'Sí. Llama al 642 63 69 70 para consultar disponibilidad y organizar tu visita.'),
              ('¿Hay acceso adaptado?', 'Según la ficha de Google del salón, el local cuenta con acceso, aparcamiento, asientos y aseo adaptados para sillas de ruedas. Confirma cualquier necesidad concreta al reservar.'),
-             ('¿Qué métodos de pago aceptáis?', 'Según la ficha de Google del salón: tarjetas de crédito y débito y pago con el móvil por NFC. Confirma al reservar si necesitas otra modalidad.'),
+             ('¿Qué métodos de pago aceptáis?', 'Tarjetas de crédito y débito, pago con el móvil por NFC y Bizum. Confirma al reservar si necesitas otra modalidad.'),
              ('¿Puedo ir sin cita?', 'Se recomienda pedir cita, pero la ficha indica que también atienden sin cita previa si hay hueco. Para no esperar, escríbenos antes.')], dark=True))
 
 

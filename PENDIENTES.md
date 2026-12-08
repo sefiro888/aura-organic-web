@@ -14,3 +14,10 @@
 
 ## Cómo se publica
 `python build.py`, `python verify.py` y publicar `dist` en la rama `gh-pages`.
+
+## Carta de precios (08/12/2026) · en local, sin publicar
+Página nueva `precios.html` (menú Servicios), franja «desde» en cada servicio, Bizum en contacto y preguntas frecuentes actualizadas. Precios en `PRECIOS` de `content.py` y `PRICE_STRIP` de `build.py`.
+Transcripción del salón (08/12) aplicada: Matiz desde 25 €, peinado medio corto 17 €, Tratamientos Arkhē desde 22 € y Caviar orgánico desde 35 € (el «22 / 35» de la lista: 22 Arkhē, 35 Caviar; confirmado por la clienta, a falta de que el salón lo ratifique), Tratamiento Tahe orgánico (consultar), Humedad 8 €.
+Siguen como «Consultar» (sin cifra): Color completo, Recogidos, Semirrecogidos, Tratamiento Tahe orgánico.
+Por confirmar: qué es «Humedad»; qué es «Media (pedicura): 25 €» (no lo he puesto).
+Pendiente también: la foto que piden en el WhatsApp («Tambien necesito una foto del…», cortado).
