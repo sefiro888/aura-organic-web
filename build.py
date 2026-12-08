@@ -1032,7 +1032,7 @@ def _cv_title(t):
 
 
 def covers(original):
-    acts = f'<div class="acts">{book("Pedir mi cita", "", "btn")}<a class="link" href="#descubrir">Descubrir más <span aria-hidden="true">↓</span></a></div>'
+    acts = f'<div class="acts">{book("Pedir mi cita", "", "btn")}<a class="link" href="#descubrir">Descubrir más <span aria-hidden="true">↓</span></a><a class="link link--price" href="precios.html">Ver precios <span aria-hidden="true">→</span></a></div>'
     cols5 = ''.join('<div class="p5-col" aria-hidden="true">' + ''.join(_cv_img(_POOL[(c * 3 + r) % len(_POOL)]) for r in range(4)) + '</div>' for c in range(6))
     c5 = (f'<section class="cover cover-b p5" aria-label="Portada"><div class="p5-grid">{cols5}</div><div class="p5-copy"><span class="kick">AURA Organic Salón · El Sauzal</span>{_cv_title("Belleza<br>con <em>raíces</em>")}'
           f'<p class="lead">Peluquería y estética unisex en El Sauzal. Color, rubios, keratina y novias, con diagnóstico personal antes de empezar.</p>{acts}</div></section>')
@@ -1042,7 +1042,7 @@ def covers(original):
     c10 = (f'<section class="cover cover-c p2 p10" aria-label="Portada"><div class="p2-rivers">{cols10}</div><div class="p2-veil"></div>'
            f'<div class="p2-card"><div class="p10-orb"><img src="assets/img/logo.webp" alt="AURA Organic Salón" width="400" height="400" decoding="async"></div>'
            f'<span class="kick">{_KICK}</span>{_cv_title("Belleza <em>con raíces.</em>")}<p class="lead">Tu pelo. Tu piel. Tu forma de ser. Un cuidado que empieza por escucharte.</p>'
-           f'<div class="acts" style="justify-content:center">{book("Pedir mi cita", "", "btn")}<a class="link" href="#descubrir">Descubrir más <span aria-hidden="true">↓</span></a></div></div></section>')
+           f'<div class="acts" style="justify-content:center">{book("Pedir mi cita", "", "btn")}<a class="link" href="#descubrir">Descubrir más <span aria-hidden="true">↓</span></a><a class="link link--price" href="precios.html">Ver precios <span aria-hidden="true">→</span></a></div></div></section>')
     opts = [('a', 'Clásica', 'Arcos y luces'), ('b', 'Mosaico', 'Fotos inclinadas'), ('c', 'Logo y fotos', 'Columnas en movimiento')]
     pick = ('<div class="cover-pick" data-cover-pick><button class="cover-pick-btn" type="button" aria-expanded="false" aria-controls="cover-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Cambiar portada</button>'
             '<div class="cover-pick-menu" id="cover-menu" hidden><p>Elige cómo se ve la portada</p>'
