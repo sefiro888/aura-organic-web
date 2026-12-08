@@ -251,12 +251,12 @@ def petals():
     return '<div class="petals" aria-hidden="true">' + ''.join(f'<i style="--x:{x}%;--s:{s}px;--t:{t}s;--d:-{d}s"></i>' for x, s, t, d in spec) + '</div>'
 
 
-def hero(slug, eyebrow, title, intro, crumb=None, chips=(), cta=True, big=False, extra=''):
+def hero(slug, eyebrow, title, intro, crumb=None, chips=(), cta=True, big=False, extra='', act_extra=''):
     pos, a1, a2 = HERO[slug]
     svc = SERVICES.get(slug, {}).get('title', '')
     crumbs = f'<nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>{crumb}</span></nav>' if crumb else ''
     chip_html = ('<div class="hero-chips">' + (open_badge() if cta else '') + ''.join(f'<span>{c}</span>' for c in chips) + '</div>') if (chips or cta) else ''
-    act = f'<div class="actions">{book("Pedir mi cita", svc)}<a class="link" href="#descubrir">Descubrir más <span aria-hidden="true">↓</span></a></div>' if cta else ''
+    act = f'<div class="actions">{book("Pedir mi cita", svc)}<a class="link" href="#descubrir">Descubrir más <span aria-hidden="true">↓</span></a>{act_extra}</div>' if cta else ''
     arches = ''
     if a1:
         arches += f'<div class="arch ghost" aria-hidden="true"></div><figure class="arch a1">{img(a1, "Trabajo real de AURA Organic Salón", eager=True)}</figure>'
@@ -271,14 +271,14 @@ def hero(slug, eyebrow, title, intro, crumb=None, chips=(), cta=True, big=False,
 
 
 def header(active):
-    nav = [('index', 'Inicio'), ('servicios', 'Servicios'), ('novias', 'Novias'), ('salon', 'El salón'), ('galeria', 'Galería'), ('contacto', 'Contacto')]
+    nav = [('index', 'Inicio'), ('servicios', 'Servicios'), ('precios', 'Precios'), ('novias', 'Novias'), ('salon', 'El salón'), ('galeria', 'Galería'), ('contacto', 'Contacto')]
     items = ''.join(f'<a href="{s}.html"' + (' aria-current="page"' if active == s else '') + f'>{t}</a>' for s, t in nav)
     mega = ''.join(f'<a href="{s}.html">{img(CARD[s], v["title"])}<span>{v["short"]}</span></a>' for s, v in SERVICES.items())
     chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-    in_services = active in SERVICES or active in ('servicios', 'cuidados', 'precios')
+    in_services = active in SERVICES or active in ('servicios', 'cuidados')
     sub = ''.join(f'<a href="{k}.html"' + (' aria-current="page"' if active == k else '') + f'><span class="n">0{i + 1}</span><span class="t">{v["title"]}</span><small>{v["short"]}</small></a>' for i, (k, v) in enumerate(SERVICES.items()))
     macc = (f'<div class="m-acc{" open" if in_services else ""}"><button type="button" class="m-acc-btn" aria-expanded="{"true" if in_services else "false"}" aria-controls="m-services"><span>Servicios</span>{chev}</button>'
-            f'<div class="m-sub" id="m-services"><div class="m-sub-in"><a class="all" href="servicios.html"' + (' aria-current="page"' if active == 'servicios' else '') + f'>Toda la carta de cuidados <span aria-hidden="true">→</span></a><a class="all" href="precios.html"' + (' aria-current="page"' if active == 'precios' else '') + f'>Carta de precios <span aria-hidden="true">→</span></a>{sub}'
+            f'<div class="m-sub" id="m-services"><div class="m-sub-in"><a class="all" href="servicios.html"' + (' aria-current="page"' if active == 'servicios' else '') + f'>Toda la carta de cuidados <span aria-hidden="true">→</span></a>{sub}'
             f'<a class="more" href="cuidados.html"' + (' aria-current="page"' if active == 'cuidados' else '') + '>Cuidado en casa <span aria-hidden="true">→</span></a></div></div></div>')
     mitems = ''.join(macc if s == 'servicios' else f'<a href="{s}.html"' + (' aria-current="page"' if active == s else '') + f'>{t}</a>' for s, t in nav)
     phone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>'
@@ -708,10 +708,18 @@ def quiz_sec():
 
 
 # ───────────── portada ─────────────
+def price_band():
+    ej = [('Corte caballero', '13 €'), ('Color de raíz', 'desde 25 €'), ('Mecha corto', '45 €'), ('Keratina', '3,50 € / gr'), ('Manicura', '12 €'), ('Caviar', 'desde 35 €')]
+    chips = ''.join(f'<li><span>{n}</span><b>{p}</b></li>' for n, p in ej)
+    return (f'<section class="pband-sec"><div class="wrap"><div class="pband reveal"><div class="pband-copy"><small>Sin sorpresas</small><h3>¿Cuánto cuesta?<br><em>Mira nuestra carta de precios.</em></h3></div>'
+            f'<ul class="pband-list">{chips}</ul><div class="pband-cta">{link("precios", "Ver todos los precios", "btn")}</div></div></div></section>')
+
+
 def home():
     h = hero('index', 'Peluquería + estética unisex · El Sauzal, Tenerife', 'Belleza\ncon raíces.',
              'Tu pelo. Tu piel. Tu forma de ser. Un cuidado que empieza por escucharte y termina haciéndote sentir muy tú.', big=True,
              chips=('Sin amoniaco', 'Diagnóstico personalizado', 'Más de 20 años'),
+             act_extra='<a class="link link--price" href="precios.html">Ver precios <span aria-hidden="true">→</span></a>',
              extra=f'<a class="rating" href="{GOOGLE}" target="_blank" rel="noopener"><b>4,8</b><span><span class="stars" aria-hidden="true">★★★★★</span><small>32 opiniones en Google</small></span></a>')
     tick = '<span>Tu belleza tiene carácter</span><b>✦</b><span>Y tu cuidado, raíces</span><b>✦</b><span>AURA Organic Salón</span><b>✦</b><span>Escuchamos primero</span><b>✦</b>'
     ticker = f'<div class="ticker" aria-hidden="true"><div>{tick * 3}</div></div>'
@@ -758,7 +766,7 @@ def home():
         ('Te escuchamos', 'Miramos tu cabello y acordamos la propuesta antes de empezar.'),
         ('Disfruta y llévate tu rutina', 'Resultado, consejos y cuidado para casa.')],
         'Tu primera visita', 'Así será<br><em>tu primera vez.</em>', 'Sin sorpresas: sabrás qué pasa en cada momento.', cta=book('Pedir mi primera cita'), sid='primera-visita')
-    return covers(h) + ticker + manifesto + pillars + services + mirror + tf + space + story + live + bridal + brands + team + steps + reviews() + ig_wall() + quiz_sec() + faq
+    return covers(h) + ticker + manifesto + pillars + services + price_band() + mirror + tf + space + story + live + bridal + brands + team + steps + reviews() + ig_wall() + quiz_sec() + faq
 
 
 

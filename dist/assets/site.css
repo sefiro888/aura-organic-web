@@ -1315,3 +1315,17 @@ html[data-cover="a"] .cover-b,html[data-cover="a"] .cover-c,html[data-cover="b"]
 .pcard.wide .price-list{display:block;column-count:2;column-gap:clamp(28px,5vw,64px)}
 .pcard.wide .price-list li{break-inside:avoid;margin-bottom:12px}
 @media (max-width:900px){.pcard.wide .price-list{column-count:1}}
+
+/* ───── enlace y franja de precios en la portada ───── */
+.link--price{margin-left:4px}
+.pband-sec{padding:clamp(30px,4vw,56px) 0;background:var(--ivory)}
+.pband{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(22px,3vw,34px) clamp(24px,3.4vw,46px);border:1px solid rgba(138,108,46,.5);border-radius:28px;background:var(--cream)}
+.pband small{font:600 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brassd)}
+.pband h3{font-size:clamp(1.5rem,2.3vw,2.1rem);margin-top:6px;line-height:1.1}
+.pband-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.pband-list li{display:inline-flex;gap:8px;align-items:baseline;padding:7px 14px;border-radius:99px;background:var(--ivory);border:1px solid rgba(138,108,46,.3);font-size:.9rem}
+.pband-list b{font:600 1.1rem/1 var(--serif);color:var(--em);white-space:nowrap}
+@media (max-width:1000px){.pband{grid-template-columns:1fr}.pband-cta{justify-self:start}}
+.desktop-nav a,.header-phone,.header-actions .btn{white-space:nowrap}
+@media (max-width:1300px){.desktop-nav{gap:clamp(14px,1.6vw,26px)}.desktop-nav a{letter-spacing:.1em}.header-in{gap:18px}.header-actions .btn{padding-inline:18px}}
+@media (max-width:1180px){.header-phone{font-size:0}.header-phone svg{width:20px;height:20px}}
