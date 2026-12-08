@@ -58,8 +58,8 @@ PRECIOS = [
       note='Se calcula por gramos según el largo y la densidad de tu cabello. Te decimos el importe antes de empezar.',
       items=[('Keratina', '3,50 € / gramo')]),
  dict(key='color', title='Color', kick='Tono a tu medida', icon='palette', hot=True,
-      note='Trabajamos con tintes orgánicos y sin amoniaco. El color completo se concreta según tu cabello.',
-      items=[('Color de raíz', 'desde 25 €'), ('Color completo', 'Consultar'), ('Matiz', 'desde 25 €'), ('Humedad', '8 €')]),
+      note='Trabajamos con tintes orgánicos y sin amoniaco. El importe final depende del largo y la densidad de tu cabello.',
+      items=[('Color de raíz', 'desde 25 €'), ('Color completo', 'desde 30 €'), ('Matiz', 'desde 25 €'), ('Humedad', '8 €')]),
  dict(key='hilo', title='Depilación a hilo', kick='Precisión en el rostro', icon='thread', hot=True,
       note='Para el resto de zonas, escríbenos y te indicamos precio y preparación.',
       items=[('Cejas', '9 €'), ('Otras zonas del rostro', 'Consultar')]),
@@ -75,5 +75,5 @@ PRECIOS = [
       note='Posibilidad de desplazamiento a domicilio: consulta precios y disponibilidad.',
       items=[('Peinado de novia con prueba', '95 €'), ('Peinado de comunión', '35 €'), ('Recogidos', 'Consultar'), ('Semirrecogidos', 'Consultar')]),
  dict(key='unas', title='Manicura y pedicura', kick='Manos y pies', icon='hand', hot=False,
-      items=[('Manicura normal', '12 €'), ('Manicura semipermanente', '20 €'), ('Pedicura', 'desde 25 €'), ('Pedicura semipermanente', '28 €')]),
+      items=[('Manicura normal', '12 €'), ('Manicura semipermanente', '20 €'), ('Pedicura', 'desde 25 €'), ('Pedicura semipermanente', '28 €'), ('Media pedicura', '25 €')]),
 ]
