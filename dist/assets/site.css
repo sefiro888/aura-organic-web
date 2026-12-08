@@ -1329,3 +1329,15 @@ html[data-cover="a"] .cover-b,html[data-cover="a"] .cover-c,html[data-cover="b"]
 .desktop-nav a,.header-phone,.header-actions .btn{white-space:nowrap}
 @media (max-width:1300px){.desktop-nav{gap:clamp(14px,1.6vw,26px)}.desktop-nav a{letter-spacing:.1em}.header-in{gap:18px}.header-actions .btn{padding-inline:18px}}
 @media (max-width:1180px){.header-phone{font-size:0}.header-phone svg{width:20px;height:20px}}
+
+/* ───── botón «metal líquido» (estilo Eire Eventos) para «Ver precios» ───── */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.btn-metal{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:1.1rem;padding:.4rem .4rem .4rem 1.6rem;border-radius:3rem;text-decoration:none;color:#f7e9bc;font:500 .78rem/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;box-shadow:0 22px 38px -20px rgba(0,0,0,.9),0 0 34px -12px rgba(240,200,90,.55);transition:transform .5s var(--ease),box-shadow .5s}
+.btn-metal::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--ang),#8c6b3d,#f0d277 18%,#fff3be 28%,#f0d277 38%,#8c6b3d 55%,#b8934b 75%,#f0d277 88%,#8c6b3d);animation:bm-spin 5s linear infinite}
+.btn-metal::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#16603a 0%,#0d4326 55%,#082f1b 100%)}
+.btn-metal .bm-a{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background-color:#e9c75a;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F1805' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h15M13 6l6 6-6 6'/></svg>"),linear-gradient(135deg,#ffe9a0,#f0d277 45%,#cfa133);background-repeat:no-repeat;background-position:center;background-size:46%,cover;box-shadow:0 0 0 1px rgba(255,246,200,.5) inset,0 8px 18px -8px rgba(236,192,70,.9);transition:transform .6s var(--ease)}
+.btn-metal:hover,.btn-metal:focus-visible{transform:translateY(-2px);box-shadow:0 26px 42px -20px rgba(0,0,0,.9),0 0 44px -8px rgba(240,200,90,.8)}
+.btn-metal:hover .bm-a,.btn-metal:focus-visible .bm-a{transform:translateX(3px) scale(1.06)}
+.btn-metal:hover::before{animation-duration:2.2s}
+@keyframes bm-spin{to{--ang:360deg}}
+@media (prefers-reduced-motion:reduce){.btn-metal::before{animation:none}}
